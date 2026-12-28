@@ -104,9 +104,8 @@ anything else plugins add to that item.
 
 ## If your theme has its own share buttons
 
-Turn them off in your theme's settings when you use Sharely, or readers see
-two sets. In the Fable look of the Egberipiribo theme that is Settings ›
-Design › "Share: show buttons on articles".
+Turn them off in your theme's settings (Settings › Design) when you use
+Sharely, or readers see two sets.
 
 ## Moving from Novashare
 

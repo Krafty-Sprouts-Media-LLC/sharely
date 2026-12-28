@@ -86,6 +86,13 @@ it('has rules for every look, alignment and shape the settings offer', function 
     }
 });
 
+it('stretches a joined strip instead of spreading it apart, on phones too', function (): void {
+    $css = Styles::css(Config::fromSettings([]));
+    $stretch = '.sharely--look-joined:is(.sharely--align-spread,.sharely--align-fill) :is(.sharely__list--main,.sharely__list--phone)>.sharely__item{flex:1 1 0!important}';
+
+    expect($css)->toContain($stretch);
+});
+
 it('writes names in an interface font, not the theme’s article font', function (): void {
     expect(Styles::css(Config::fromSettings([])))->toContain('font-family:system-ui');
 });

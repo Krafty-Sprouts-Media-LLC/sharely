@@ -35,9 +35,8 @@ buttons as a setting, and the person turns them off.
 
 **Changed under Sharely:** Teme now drops `<template>` from a plugin's markup
 (a security fix). Sharely's scripts kept their icons in one, so the highlight,
-quote and pin buttons lost them until 1.2.0, which uses a hidden `<span>`. The
-kit test for it failed at once, but nobody ran the kit tests after Teme
-updated: run them on each new Teme.
+quote and pin buttons lost them until 1.2.0, which uses a hidden `<span>`. Run
+the kit tests on each new Teme: they catch this.
 
 Not checked again: W-02, W-03, W-10, W-11, W-14, W-17 and the handbook notes.
 
@@ -141,16 +140,13 @@ as an Operation.
 
 ### W-08 A theme can't know Sharely is drawing share buttons
 
-**Expected:** that a theme which draws its own share buttons (the Fable skin
-of the egberipiribo theme, `views/skins/fable/partials/article-share.blade.php`,
-switched by its `show_share` setting) could step aside while a sharing
-plugin is active.
+**Expected:** that a theme which draws its own share buttons could step aside
+while a sharing plugin is active.
 **Found:** a theme sees only its own settings and the view data in
 `docs/reference/theme.md`; nothing says which plugin features run, and a
 page insertion can only go before or after a region, never fill one.
-**Instead:** nothing; the site owner must turn the theme's own buttons off
-(Fable: Settings › Design › "Share: show buttons on articles") when they
-enable Sharely. The README says so. Sharely changes no theme.
+**Instead:** nothing; the site owner must turn the theme's own buttons off in
+its settings when they enable Sharely. The README says so. Sharely changes no theme.
 **Ask (either):** (a) view data naming the plugin features in use, such as
 `$site->features` including `sharing`, so a theme writes
 `@unless(in_array('sharing', $site->features))`; or (b) a core-declared

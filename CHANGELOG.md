@@ -2,7 +2,7 @@
 
 All notable changes to Sharely. Versions follow semantic versioning.
 
-## 1.2.0 (not released yet)
+## 1.2.0 (2026-12-28)
 
 Better buttons. A site that updates keeps every choice it made: its colors,
 shape, alignment and counts mean what they did.

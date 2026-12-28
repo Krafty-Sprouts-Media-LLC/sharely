@@ -156,9 +156,9 @@ listing file.
   `license`, a `description`, `authors`; `require` `teme/contracts` (never
   `teme/teme`).
 - `teme-plugin.json`: its `label` and `description` are the name and summary
-  on the directory's page; `requires.teme` is `^1.3.1` because Teme installs
-  plugins that require `teme/contracts` from 1.3.1, and the manifest's `icon`
-  and `screenshots` are from 1.3.0; `capabilities` lists everything asked for.
+  on the directory's page; `requires.teme` is `^1.37`, the contracts that first
+  draw a choice as pictures (DECISIONS D-23); `capabilities` lists everything
+  asked for.
 - `README.md` at the root (its Overview), and a `CHANGELOG.md` with one heading
   per version and its date (its Changelog).
 - `art/`: the icon and up to eight screenshots named in the manifest.

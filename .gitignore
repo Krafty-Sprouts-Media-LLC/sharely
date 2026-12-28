@@ -2,6 +2,7 @@
 /.phpunit.cache/
 /.phpunit.result.cache
 /phpunit.local.xml
+/REPORT.md
 composer.lock
 .env
 

@@ -131,6 +131,7 @@ final class Styles
 .sharely--align-end :is(.sharely__row,.sharely__list){justify-content:flex-end}.sharely--align-end .sharely__heading{text-align:end}
 :is(.sharely--align-spread,.sharely--align-fill) .sharely__row>:not(.sharely__total){flex:1}
 .sharely--align-spread .sharely__list{justify-content:space-between}
+.sharely--look-joined:is(.sharely--align-spread,.sharely--align-fill) :is(.sharely__list--main,.sharely__list--phone)>.sharely__item{flex:1 1 0!important}.sharely--look-joined:is(.sharely--align-spread,.sharely--align-fill) :is(.sharely__list--main,.sharely__list--phone)>.sharely__item :is(.sharely__btn,.sharely__more){width:100%}
 .sharely--align-fill .sharely__list>.sharely__item{flex:1 1 auto}.sharely--align-fill .sharely__btn,.sharely--align-fill .sharely__more{width:100%}
 .sharely--icons .sharely__label,.sharely--circle .sharely__label{display:none;position:absolute;bottom:calc(100% + .375rem);left:50%;z-index:30;padding:.375rem .5rem;border-radius:.375rem;background:var(--teme-contrast,#111);color:var(--teme-base,#fff);font-size:.75rem;font-weight:500;translate:-50% 0;pointer-events:none}
 .sharely--circle .sharely__btn{padding:0}
