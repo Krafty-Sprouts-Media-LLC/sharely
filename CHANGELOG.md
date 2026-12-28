@@ -2,6 +2,20 @@
 
 All notable changes to Sharely. Versions follow semantic versioning.
 
+## 1.3.1 (2026-12-28)
+
+### Added
+
+- **Choose your networks on the Buttons screen.** All 22 are there: add one with
+  a click, remove it, and put them in order by dragging or with the arrow
+  buttons, by mouse, touch or keyboard. The preview follows, and phones can have
+  their own set (#9).
+
+### Fixed
+
+- The Buttons screen showed only the networks already turned on, with no sign
+  that there were more.
+
 ## 1.3.0 (2026-12-28)
 
 Screens of Sharely's own. A site that updates keeps every setting, and is asked

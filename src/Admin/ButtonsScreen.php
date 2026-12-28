@@ -39,6 +39,9 @@ final class ButtonsScreen
         'count_clicks', 'highlight', 'quote_buttons', 'pin_images',
     ];
 
+    /** The lists of networks it puts in order. The screen sends ids; Teme keeps rows. @since 1.3.1 */
+    public const array LISTS = ['networks', 'phone_networks'];
+
     /**
      * What the screen draws from.
      *
@@ -54,11 +57,14 @@ final class ButtonsScreen
         $config = Config::fromSettings($saved);
 
         return [
-            'values' => self::values($saved),
+            'values' => [...self::values($saved), ...self::lists($saved)],
             'choices' => self::choices(),
             'looks' => self::looks($config),
-            'networks' => self::tiles($config->networks),
-            'phoneNetworks' => self::tiles($config->phoneNetworks),
+            'networks' => array_map(static fn (array $tile): array => [...$tile, 'note' => match ($tile['id']) {
+                'messenger' => __('Works on phones only'),
+                'sheet' => __('Shows where the device has a share menu'),
+                default => '',
+            }], self::tiles(array_keys(Networks::sharing()))),
             'article' => $article,
             'token' => $token,
             'words' => Words::buttons(),
@@ -91,19 +97,48 @@ final class ButtonsScreen
     }
 
     /**
-     * Only the screen's settings from what was sent, each in its own type;
-     * anything else is left out. Teme checks each value again when it saves.
+     * The networks chosen for each list, in order. The phones' own is given
+     * whether or not it is turned on, so turning it on shows what it holds.
+     *
+     * @param  array<string, mixed>  $saved
+     * @return array<string, list<string>>
+     *
+     * @since 1.3.1
+     */
+    public static function lists(array $saved): array
+    {
+        $read = new Values($saved);
+        $lists = [];
+
+        foreach (self::LISTS as $key) {
+            $lists[$key] = Networks::clean($read->items($key, 'network'));
+        }
+
+        return $lists;
+    }
+
+    /**
+     * Only the screen's settings from what was sent, each in its own type
+     * and each list as the rows Teme keeps; anything else is left out. Teme
+     * checks each value again when it saves.
      *
      * @param  array<array-key, mixed>  $sent
-     * @return array<string, bool|int|string>
+     * @return array<string, bool|int|string|list<array{network: string}>>
      *
      * @since 1.3.0
      */
     public static function accepted(array $sent): array
     {
-        $sent = array_filter(array_intersect_key($sent, array_flip(self::KEYS)), 'is_scalar');
+        $single = array_filter(array_intersect_key($sent, array_flip(self::KEYS)), 'is_scalar');
+        $lists = array_filter(array_intersect_key($sent, array_flip(self::LISTS)), 'is_array');
 
-        return array_intersect_key(self::values($sent), $sent);
+        return [
+            ...array_intersect_key(self::values($single), $single),
+            ...array_map(static fn (array $ids): array => array_map(
+                static fn (string $id): array => ['network' => $id],
+                Networks::clean(array_values($ids)),
+            ), $lists),
+        ];
     }
 
     /**

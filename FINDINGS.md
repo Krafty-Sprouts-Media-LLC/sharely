@@ -29,9 +29,11 @@ buttons as a setting, and the person turns them off.
 | Gap | Issue | Until it's there |
 |---|---|---|
 | W-05: a fixed bar only below a width (a minimum exists, no maximum) | temecms/teme#1906 | The floating bar is a rail, or a bottom bar on every screen |
-| W-18: a plugin's own page can't save a repeater | temecms/teme#1907 | Networks are chosen on Teme's settings page |
 | W-19: no preview in the site's theme | temecms/teme#1908 | A preview would use sample colors and fonts |
-| W-20: no reorderable list in the component kit | temecms/teme#1909 | Teme's own Move up and Move down |
+| W-20: no reorderable list in the component kit | temecms/teme#1909 | Sharely draws its own, on the Buttons screen |
+
+**W-18 was wrong** (temecms/teme#1907, withdrawn): a plugin may save its own
+repeater when none of its fields is `code`, and could in Teme 4.2 already.
 
 **Changed under Sharely:** Teme now drops `<template>` from a plugin's markup
 (a security fix). Sharely's scripts kept their icons in one, so the highlight,

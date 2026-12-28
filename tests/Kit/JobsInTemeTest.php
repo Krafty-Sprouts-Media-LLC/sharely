@@ -141,6 +141,23 @@ it('opens the Buttons screen and the report to the right people, and saves throu
         ->and(app(\Teme\Contracts\Settings\SettingsReader::class)->bool('plugin.sharely', 'count_clicks'))->toBeFalse();
 });
 
+it('saves the networks chosen on the Buttons screen, in their order, and never none', function (): void {
+    sharelyJobs($this)->enable();
+    $item = $this->publish('Roses to share');
+    $this->actingAs(\App\Models\User::query()->findOrFail($this->person('administrator')->id));
+    $save = fn (array $networks) => $this->postJson('/admin/plugin/sharely/page/buttons/actions/save', ['input' => ['networks' => $networks]])->json('accepted');
+
+    expect($save(['reddit', 'vk', 'x']))->toBeTrue()
+        ->and($this->getJson('/admin/plugin/sharely/page/buttons/data')->json('data.values.networks'))->toBe(['reddit', 'vk', 'x']);
+
+    $page = (string) $this->fetch((string) parse_url((string) $item->url, PHP_URL_PATH))->getContent();
+    expect($page)->toContain('sharely__btn--vk')->not->toContain('sharely__btn--facebook')
+        ->and(strpos($page, 'class="sharely__btn sharely__btn--reddit'))->toBeLessThan(strpos($page, 'class="sharely__btn sharely__btn--vk'));
+
+    expect($save([]))->toBeFalse()
+        ->and($this->getJson('/admin/plugin/sharely/page/buttons/data')->json('data.values.networks'))->toBe(['reddit', 'vk', 'x']);
+});
+
 it('previews unsaved settings on its own address, for the screen alone', function (): void {
     sharelyJobs($this)->enable();
     $token = (new Guard(new SiteKeys))->previewToken();

@@ -17,6 +17,7 @@ use KraftySprouts\Sharely\Render\Styles;
 use KraftySprouts\Sharely\Routes\Guard;
 use KraftySprouts\Sharely\Routes\PreviewRoute;
 use KraftySprouts\Sharely\Sharing\Config;
+use KraftySprouts\Sharely\Sharing\Declared;
 use KraftySprouts\Sharely\Tests\Support\ArrayKeys;
 use Teme\Contracts\Routes\PublicRequest;
 
@@ -40,8 +41,36 @@ it('previews nothing where nothing would show', function (): void {
 it('saves only the settings the screen shows, each as its own type', function (): void {
     expect(ButtonsScreen::accepted([
         'look' => 'soft', 'show_counts' => true, 'min_count' => '25', 'heading' => ' Pass it on ', 'custom_color' => '#112233',
-        'facebook_token' => 'nope', 'networks' => [['network' => 'x']], 'made_up' => 1, 'colors' => ['brand'],
+        'facebook_token' => 'nope', 'follow' => ['x'], 'made_up' => 1, 'colors' => ['brand'], 'networks' => 'x',
     ]))->toEqual(['look' => 'soft', 'show_counts' => true, 'min_count' => 25, 'heading' => 'Pass it on', 'custom_color' => '#112233']);
+});
+
+it('saves the networks in the order sent, as the rows Teme keeps, each once and only ones Sharely shares to', function (): void {
+    expect(ButtonsScreen::accepted([
+        'networks' => ['reddit', 'x', 'reddit', 'instagram', 'made-up', 7, 'copy'],
+        'phone_networks' => ['sheet', 'whatsapp'],
+    ]))->toBe([
+        'networks' => [['network' => 'reddit'], ['network' => 'x'], ['network' => 'copy']],
+        'phone_networks' => [['network' => 'sheet'], ['network' => 'whatsapp']],
+    ]);
+});
+
+it('gives the screen every network to choose from, and the ones chosen in their order', function (): void {
+    $props = ButtonsScreen::props(['networks' => [['network' => 'vk'], ['network' => 'x']]], '', 'token');
+
+    expect(array_column($props['networks'], 'id'))->toBe(array_keys(Declared::settings()['networks']['fields'][0]['options']))
+        ->and($props['networks'][0])->toHaveKeys(['id', 'name', 'icon', 'color'])
+        ->and($props['values']['networks'])->toBe(['vk', 'x'])
+        // The phones' own set is offered before it is turned on.
+        ->and($props['values']['phone_networks'])->toBe(['sheet', 'whatsapp', 'x', 'facebook', 'copy']);
+});
+
+it('previews networks that aren’t saved yet, in their order', function (): void {
+    $guard = new Guard(new ArrayKeys);
+    $body = json_decode(askPreview($guard, ['t' => $guard->previewToken(), 'v' => (string) json_encode(['networks' => ['reddit', 'vk']])])->body, true);
+
+    expect($body['inline'])->toContain('sharely__btn--reddit')->toContain('sharely__btn--vk')->not->toContain('sharely__btn--facebook')
+        ->and(strpos($body['inline'], 'sharely__btn--reddit'))->toBeLessThan(strpos($body['inline'], 'sharely__btn--vk'));
 });
 
 it('gives the screen every choice with its words, from the manifest', function (): void {

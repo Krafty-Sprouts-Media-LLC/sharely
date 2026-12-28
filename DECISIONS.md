@@ -258,8 +258,13 @@ stay on 1.1.0.
 the `admin.code` capability and so a new consent. A preview beside the choices
 can't be built any other way, and the report needs charts Teme's area blocks
 don't draw. The old area is gone: two places for one report would drift. The
-Settings tab stays, and is still the only place for the order of the networks:
-Sharely can't save a repeater itself (temecms/teme#1907).
+Settings tab stays, for everything the Buttons screen doesn't show.
+
+Since 1.3.1 the Buttons screen chooses and orders the networks too, writing the
+same `networks` and `phone_networks` lists the Settings tab shows. 1.3.0 didn't,
+because we believed a plugin can't save a repeater: it can, as long as none of
+the repeater's fields is `code`. A multiselect would not have done instead: Teme
+keeps its values in the manifest's order, not the person's.
 
 ## D-25 The preview is drawn by the server, on a real article
 

@@ -28,7 +28,6 @@ import {
 } from '@teme/kit';
 
 const WIDTHS = { computer: 1180, phone: 390 };
-const SETTINGS = '/admin/plugin/sharely/settings';
 const EMPTY = { inline: '', floating: '', follow: '', css: '', position: 'none', edge: 'none' };
 
 /** Real buttons in a tile, apart from the admin's own styles. The markup is the server's. */
@@ -232,29 +231,219 @@ function Amount({ label, help, value, onChange, max }) {
     );
 }
 
-function Networks({ label, networks }) {
+/** The words with each :name in them filled in. */
+const fill = (words, values) =>
+    Object.entries(values).reduce((text, [key, value]) => text.replace(':' + key, value), words);
+
+/** A small line icon for a row's own buttons. */
+const glyph = (path) =>
+    h(
+        'svg',
+        {
+            viewBox: '0 0 16 16',
+            'aria-hidden': true,
+            fill: 'none',
+            stroke: 'currentColor',
+            strokeWidth: 1.75,
+            strokeLinecap: 'round',
+            strokeLinejoin: 'round',
+        },
+        h('path', { d: path }),
+    );
+const UP = 'M8 12.5v-9M4 7.5l4-4 4 4';
+const DOWN = 'M8 3.5v9M4 8.5l4 4 4-4';
+const REMOVE = 'M4 4l8 8M12 4l-8 8';
+const ADD = 'M8 3.5v9M3.5 8h9';
+const GRIP = 'M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01';
+
+/** A network's icon and name, as its button is colored. */
+function Mark({ network }) {
+    return h(
+        'span',
+        { className: 'shs-net', style: { '--c': network.color } },
+        h('span', { 'aria-hidden': true, dangerouslySetInnerHTML: { __html: network.icon } }),
+    );
+}
+
+/**
+ * The networks that show, in order, and the rest to add. A row moves by dragging or with its buttons, which
+ * work by keyboard and touch too; what a move did is said aloud, and the button pressed keeps the focus.
+ */
+function Networks({ label, all, chosen, onChange, words }) {
+    const id = useId();
+    const root = useRef(null);
+    const focus = useRef(null);
+    const [dragged, setDragged] = useState(null);
+    const [over, setOver] = useState(null);
+    const [said, setSaid] = useState('');
+    const byId = Object.fromEntries(all.map((network) => [network.id, network]));
+    const rest = all.filter((network) => !chosen.includes(network.id));
+
+    useLayoutEffect(() => {
+        const [network, action] = focus.current ?? [];
+        focus.current = null;
+
+        if (network) {
+            const buttons = [...root.current.querySelectorAll(`[data-net="${network}"] button`)];
+            const usable = buttons.filter((button) => !button.disabled);
+            (usable.find((button) => button.dataset.do === action) ?? usable[0])?.focus();
+        }
+    }, [chosen]);
+
+    const move = (network, to) => {
+        const order = chosen.filter((one) => one !== network);
+        order.splice(to, 0, network);
+        onChange(order);
+        setSaid(
+            fill(words.placed, {
+                network: byId[network].name,
+                place: to + 1,
+                count: order.length,
+            }),
+        );
+    };
+    // A dragged row moves once, when it is let go: rows that moved under the pointer would lose their place.
+    const from = chosen.indexOf(dragged);
+    const pickUp = (event, network, at) => {
+        const { target, currentTarget, pointerId, pointerType, button } = event;
+
+        // By touch only the grip drags, so a finger on the row still scrolls the page.
+        if (
+            button !== 0 ||
+            target.closest('button') ||
+            (pointerType === 'touch' && !target.closest('.shs-grip'))
+        ) {
+            return;
+        }
+
+        currentTarget.setPointerCapture(pointerId);
+        setDragged(network);
+        setOver(at);
+    };
+    /** Which row the pointer is level with; above the first is the first, below the last the last. */
+    const rowAt = (event) => {
+        const rows = [...event.currentTarget.parentElement.children];
+        const at = rows.findIndex((row) => event.clientY < row.getBoundingClientRect().bottom);
+
+        return at === -1 ? rows.length - 1 : at;
+    };
+    const letGo = () => {
+        setDragged(null);
+        setOver(null);
+    };
+    const step = (network, by, action) => {
+        focus.current = [network, action];
+        move(network, chosen.indexOf(network) + by);
+    };
+    const remove = (network) => {
+        const at = chosen.indexOf(network);
+        const order = chosen.filter((one) => one !== network);
+        focus.current = [order[Math.min(at, order.length - 1)], 'remove'];
+        onChange(order);
+        setSaid(fill(words.removed, { network: byId[network].name }));
+    };
+    const button = (network, action, words, path, disabled, onClick) =>
+        h(
+            'button',
+            {
+                type: 'button',
+                className: 'shs-act',
+                'data-do': action,
+                'aria-label': fill(words, { network: byId[network].name }),
+                title: fill(words, { network: byId[network].name }),
+                disabled,
+                onClick,
+            },
+            glyph(path),
+        );
+
     return h(
         'div',
-        { className: 'shs-group' },
-        h('span', { className: 'shs-name' }, label),
+        { ref: root, className: 'shs-group', role: 'group', 'aria-labelledby': id },
         h(
-            'ul',
-            {
-                className: 'shs-tiles',
-                style: { '--shs-tile': '7.5rem', margin: 0, padding: 0, listStyle: 'none' },
-            },
-            networks.map((network) =>
+            'div',
+            { className: 'shs-count' },
+            h('span', { id, className: 'shs-name' }, label),
+            h(
+                'span',
+                { className: 'shs-help' },
+                fill(words.chosen, { count: chosen.length, all: all.length }),
+            ),
+        ),
+        h(
+            'ol',
+            { className: 'shs-order' },
+            chosen.map((network, at) =>
                 h(
                     'li',
-                    { key: network.id, className: 'shs-net', style: { '--c': network.color } },
-                    h('span', {
-                        'aria-hidden': true,
-                        dangerouslySetInnerHTML: { __html: network.icon },
-                    }),
-                    network.name,
+                    {
+                        key: network,
+                        'data-net': network,
+                        'data-dragged': dragged === network ? '' : undefined,
+                        'data-over':
+                            dragged && over === at && over !== from
+                                ? over < from
+                                    ? 'above'
+                                    : 'below'
+                                : undefined,
+                        onPointerDown: (event) => pickUp(event, network, at),
+                        onPointerMove: (event) => dragged === network && setOver(rowAt(event)),
+                        onPointerUp: (event) => {
+                            if (dragged === network && rowAt(event) !== at) {
+                                move(network, rowAt(event));
+                            }
+
+                            letGo();
+                        },
+                        onPointerCancel: letGo,
+                    },
+                    h('span', { className: 'shs-grip', 'aria-hidden': true }, glyph(GRIP)),
+                    h(Mark, { network: byId[network] }),
+                    h(
+                        'span',
+                        { className: 'shs-called' },
+                        byId[network].name,
+                        byId[network].note && h('small', null, byId[network].note),
+                    ),
+                    button(network, 'up', words.moveUp, UP, at === 0, () =>
+                        step(network, -1, 'up'),
+                    ),
+                    button(network, 'down', words.moveDown, DOWN, at === chosen.length - 1, () =>
+                        step(network, 1, 'down'),
+                    ),
+                    button(network, 'remove', words.remove, REMOVE, chosen.length === 1, () =>
+                        remove(network),
+                    ),
                 ),
             ),
         ),
+        rest.length > 0 && h('span', { className: 'shs-help' }, words.add),
+        rest.length > 0 &&
+            h(
+                'div',
+                { className: 'shs-rest' },
+                rest.map((network) =>
+                    h(
+                        'button',
+                        {
+                            key: network.id,
+                            type: 'button',
+                            'data-add': network.id,
+                            'aria-label': fill(words.addOne, { network: network.name }),
+                            title: network.note || undefined,
+                            onClick: () => {
+                                onChange([...chosen, network.id]);
+                                focus.current = [network.id, 'remove'];
+                                setSaid(fill(words.added, { network: network.name }));
+                            },
+                        },
+                        h(Mark, { network }),
+                        h('span', { className: 'shs-called' }, network.name),
+                        glyph(ADD),
+                    ),
+                ),
+            ),
+        h('span', { className: 'sr-only', role: 'status' }, said),
     );
 }
 
@@ -608,22 +797,22 @@ export default function Buttons() {
         networks: () => [
             h(Networks, {
                 key: 'all',
-                label: props.phoneNetworks.length ? words.computersWithPhones : words.computers,
-                networks: props.networks,
+                label: values.phone_set ? words.computersWithPhones : words.computers,
+                all: props.networks,
+                chosen: values.networks,
+                onChange: set('networks'),
+                words,
             }),
-            values.phone_set &&
-                props.phoneNetworks.length > 0 &&
-                h(Networks, { key: 'phones', label: words.phones, networks: props.phoneNetworks }),
-            h(
-                'p',
-                { key: 'change' },
-                h(
-                    'a',
-                    { href: SETTINGS, className: 'text-accent-ink underline' },
-                    words.changeNetworks,
-                ),
-            ),
             onOff('phone_set'),
+            values.phone_set &&
+                h(Networks, {
+                    key: 'phones',
+                    label: words.phones,
+                    all: props.networks,
+                    chosen: values.phone_networks,
+                    onChange: set('phone_networks'),
+                    words,
+                }),
             h(Amount, {
                 key: 'more',
                 label: words.more_after,

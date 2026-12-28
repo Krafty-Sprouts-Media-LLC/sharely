@@ -1,4 +1,4 @@
-# Features: Novashare 1.5.6 and Sharely 1.3.0
+# Features: Novashare 1.5.6 and Sharely 1.3.1
 
 Every feature of the WordPress plugin Novashare (read for its behavior only;
 no code, markup, CSS, icons or wording were taken), and what Sharely does.
@@ -12,7 +12,7 @@ socket, with its FINDINGS number).
 | Novashare | Sharely |
 |---|---|
 | 27 share networks and utilities (X, Facebook, LinkedIn, Bluesky, Threads, Mastodon, WhatsApp, Telegram, Reddit, Pinterest, Flipboard, Tumblr, Buffer, LINE, Messenger, VK, Hacker News, Email, SMS, Print, Copy, Pocket, Mix, Xing, Yummly, Subscribe, Share window) | **Different.** The 22 on the original list, plus the device's own share sheet. Pocket left out: it closed in July 2025 (D-06). Mix, Xing, Yummly and Subscribe left out (not asked for; Subscribe is a follow link in Sharely). |
-| Each network on or off, in a chosen order | **Same**, as a reorderable list (Teme's repeater, Move up and Move down). |
+| Each network on or off, in a chosen order | **Same**, on the Buttons screen with the preview following: by dragging, or with buttons that work by keyboard and touch. |
 | Icons from Font Awesome | **Same**: each network's own mark, from Simple Icons (CC0), as small inline SVGs, all one size. |
 | Brand colors | **Better.** White can be read on every one (WCAG AA): a color is darkened only as far as it takes. Black brands turn light on a dark page. |
 | Copy link: copies, then shows a browser alert | **Better.** Copies, and tells screen-reader users "Link copied" in a polite status; the icon turns into a check mark. The button only appears when the browser can copy. |
@@ -111,7 +111,7 @@ socket, with its FINDINGS number).
 | Novashare | Sharely |
 |---|---|
 | Settings page with tabs | **Teme already does this**: Sharely declares its settings in sections; Teme draws, checks and records them. |
-| — | **Better.** A Buttons screen with a live preview on one of the site's own articles, in light and dark, computer and phone. The order of the networks is still set on the settings page (a plugin can't save a repeater). |
+| — | **Better.** A Buttons screen with a live preview on one of the site's own articles, in light and dark, computer and phone. |
 | Export, import, restore defaults | **Teme already does this**: settings history. |
 | Clean uninstall | **Teme already does this**: "remove data" drops Sharely's tables. |
 | Multisite network settings | **Can't yet**: Teme has no multisite. |
