@@ -52,4 +52,22 @@ final class FakeImportScope implements ImportScope
     {
         return $this->catchUp;
     }
+
+    /** @since 1.2.0 */
+    public function personId(): string
+    {
+        return $this->people[1] ?? '';
+    }
+
+    /** @since 1.2.0 */
+    public function termFor(string $taxonomy, int $sourceTermId): ?string
+    {
+        return null;
+    }
+
+    /** @since 1.2.0 */
+    public function fillOwn(int $sourcePostId, array $own): bool
+    {
+        return false;
+    }
 }

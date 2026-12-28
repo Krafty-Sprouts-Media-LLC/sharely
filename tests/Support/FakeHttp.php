@@ -96,6 +96,18 @@ final class FakeHttp implements OutboundHttp
         return $this->send('POST', $url, $headers, http_build_query($fields, '', '&', PHP_QUERY_RFC3986));
     }
 
+    /** @since 1.2.0 */
+    public function postMultipart(string $url, array $fields, array $files, array $headers = [], int $timeoutSeconds = 5): HttpAnswer
+    {
+        return $this->send('POST', $url, $headers, (string) json_encode($fields));
+    }
+
+    /** @since 1.2.0 */
+    public function postRaw(string $url, string $body, string $contentType, array $headers = [], int $timeoutSeconds = 5): HttpAnswer
+    {
+        return $this->send('POST', $url, ['Content-Type' => $contentType, ...$headers], $body);
+    }
+
     /**
      * Record the request, then throw or answer for its host.
      *
