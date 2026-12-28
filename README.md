@@ -3,7 +3,7 @@
 Share buttons for TemeCMS that fit your theme, work without JavaScript, and
 count shares without watching your readers.
 
-By Krafty Sprouts Media, LLC · version 1.3.1 · needs Teme 4.2 or later ·
+By Krafty Sprouts Media, LLC · version 1.3.2 · needs Teme 4.2 or later ·
 GPL-2.0-or-later · [Sharely in Teme's directory](https://temecms.com/plugins/sharely/)
 
 ## What it does

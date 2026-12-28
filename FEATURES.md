@@ -1,4 +1,4 @@
-# Features: Novashare 1.5.6 and Sharely 1.3.1
+# Features: Novashare 1.5.6 and Sharely 1.3.2
 
 Every feature of the WordPress plugin Novashare (read for its behavior only;
 no code, markup, CSS, icons or wording were taken), and what Sharely does.
@@ -60,7 +60,7 @@ socket, with its FINDINGS number).
 | Novashare | Sharely |
 |---|---|
 | Pin button on images, position, shape, always shown | **Same**: four corners, shown on hover and focus, always on touch screens, keyboard reachable, named "Save “alt text” to Pinterest". |
-| Skip small images, excluded images | **Same**: a minimum width; decorative images (empty alt) are skipped. |
+| Skip small images, excluded images | **Same**: a minimum width; decorative images (empty alt), ads and lists of other articles are skipped. |
 | Per-image pin description, no-pin switch, repin ID | **Can't yet** (W-04): no per-image attributes; the alt text is the description, and `data-sharely-nopin` or a `nopin` class in HTML opts out. |
 | Per-post Pinterest image and description | **Different.** In the editor's Sharing panel; the image as an address (W-03). |
 | Hidden Pinterest images | **Can't yet**: no way to place images only Pinterest sees without per-item media fields (W-02, W-03). |

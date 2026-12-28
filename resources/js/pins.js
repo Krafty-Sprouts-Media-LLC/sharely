@@ -40,9 +40,27 @@
                 .split('%25%25SHARELY_TEXT%25%25')
                 .join(encodeURIComponent(text(img)));
 
-        /** An image a reader may pin: not ours, not opted out, not decorative. */
+        /**
+         * What a theme may put inside the article that isn't the article: ads, and lists of other articles,
+         * whose pictures would be pinned with this article's address.
+         */
+        const NOT_ARTICLE = [
+            '.sharely',
+            'aside',
+            'nav',
+            'ins',
+            '.adplacr',
+            '.teme-fixed',
+            '[data-ad-id]',
+            '[data-ad-slot]',
+            '[id^="ezoic-"]',
+            '[id^="google_ads_"]',
+            '[id^="div-gpt-ad"]',
+        ].join();
+
+        /** An image a reader may pin: the article's own, not opted out, not decorative. */
         const allowed = (img) =>
-            !img.closest('.sharely') &&
+            !img.closest(NOT_ARTICLE) &&
             !img.hasAttribute('data-sharely-nopin') &&
             !img.hasAttribute('data-pin-nopin') &&
             !img.hasAttribute('nopin') &&
@@ -75,7 +93,7 @@
             link.target = '_blank';
             link.rel = 'noopener nofollow';
             link.setAttribute('aria-label', label(img));
-            const svg = icons && icons.querySelector('svg[data-network="pin"]');
+            const svg = icons && icons.querySelector('svg[data-network="pinterest"]');
             if (svg) {
                 const copy = svg.cloneNode(true);
                 copy.setAttribute('aria-hidden', 'true');

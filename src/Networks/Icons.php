@@ -85,8 +85,6 @@ final class Icons
             'share' => self::line('M6 12l12-7M6 12l12 7').self::fill(self::circle(18, 5, 2.8).self::circle(6, 12, 2.8).self::circle(18, 19, 2.8)),
             // An even cross.
             'close' => self::line('M6 6l12 12M18 6L6 18', 2.2),
-            // A push pin.
-            'pin' => self::fill('M8.5 3h7v1.5l-1.5 1V10l3 3v1.5H7V13l3-3V5.5l-1.5-1zM11.2 14.5h1.6l-.8 6.5z'),
             // A check mark.
             'check' => self::line('M4 12.500l5.500 5.500L20.500 6', 2.6),
         ];

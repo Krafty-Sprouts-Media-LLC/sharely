@@ -83,6 +83,13 @@ it('puts the words, the icons and the script tags at the end of the page', funct
         ->not->toContain('mastodon.js');
 });
 
+it('gives the pin buttons Pinterest’s own mark', function (): void {
+    expect(Extras::foot(Config::fromSettings(['pin_images' => true])))
+        ->toContain('<svg data-network="pinterest"')
+        ->not->toContain('data-network="pin"')
+        ->and((string) file_get_contents(dirname(__DIR__, 2).'/resources/js/pins.js'))->toContain('svg[data-network="pinterest"]');
+});
+
 it('links the scripts’ stylesheets from Sharely’s own address rather than writing them into every page', function (): void {
     $html = Extras::foot(Config::fromSettings(['highlight' => true, 'pin_images' => true]));
 

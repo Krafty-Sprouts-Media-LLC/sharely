@@ -153,7 +153,7 @@ final class Extras
         }
 
         $html .= '<span hidden data-sharely-words="'.Html::e(self::json(self::words())).'"></span>';
-        $icons = array_unique([...$config->highlightNetworks, 'x', 'bluesky', 'copy', 'mastodon', 'email', 'pin', 'share']);
+        $icons = array_unique([...$config->highlightNetworks, 'x', 'bluesky', 'copy', 'mastodon', 'email', 'pinterest', 'share']);
         // A hidden span, not a template: Teme drops a template from a plugin's markup.
         $html .= '<span hidden data-sharely-icons>';
 

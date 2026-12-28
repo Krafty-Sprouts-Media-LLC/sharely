@@ -29,7 +29,7 @@ use KraftySprouts\Sharely\Networks\Networks;
  */
 function iconIds(): array
 {
-    return [...array_keys(Networks::all()), 'more', 'share', 'close', 'pin', 'check'];
+    return [...array_keys(Networks::all()), 'more', 'share', 'close', 'check'];
 }
 
 it('draws a safe, well-formed svg for every id', function (string $id): void {

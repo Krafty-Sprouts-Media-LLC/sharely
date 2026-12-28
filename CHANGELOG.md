@@ -2,6 +2,18 @@
 
 All notable changes to Sharely. Versions follow semantic versioning.
 
+## 1.3.2 (2026-12-28)
+
+### Changed
+
+- The pin button on images is Pinterest's own mark, in place of a push pin.
+
+### Fixed
+
+- Pin buttons, and the picker for the Pinterest share button, leave out pictures
+  that aren't the article's: ads placed inside it, and lists of other articles
+  beside it, which would have been pinned with the wrong address.
+
 ## 1.3.1 (2026-12-28)
 
 ### Added
