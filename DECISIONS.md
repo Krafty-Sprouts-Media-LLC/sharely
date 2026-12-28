@@ -229,6 +229,29 @@ release is a supply-chain target; a moving tag such as `@v4` is not a
 version. The kit tests aren't in CI: they need a Teme checkout and
 PostgreSQL.
 
+## D-21 New settings are added beside the old ones, never in their place
+
+Teme stores only what someone changed and fills in the rest from today's
+declared defaults, and never returns a value whose key is gone. So an updated
+site can't be told from a new one, and renaming a setting would quietly change
+its pages. 1.2.0 keeps `colors: plain` (outlined, in the Classic look),
+`show_counts` and `show_total` with their old meaning, and the new settings'
+defaults draw what 1.1.0 drew. That is why counts in articles aren't hidden by
+default on their own: `show_counts`, which is off, hides them.
+
+## D-22 A brand's color is darkened; a color someone chose is not
+
+White on the brand's own color is how people know a network, so a brand's
+color is darkened just enough for it (3 to 1 for an icon, 4.5 to 1 beside
+words). A light color a person picked is kept as it is, with black on it:
+darkening yellow until white can be read turns it brown.
+
+## D-23 `requires.teme` is `^1.37`
+
+Choices drawn as pictures came in contracts 1.37 (Teme 4.2). An older Teme
+refuses a manifest with a `layout` it doesn't know. Sites on an older Teme
+stay on 1.1.0.
+
 ## D-20 The listing's pictures are drawn by Sharely, on a stand-in page
 
 The screenshots (`art/`) are Sharely's own renderer drawing an article on a

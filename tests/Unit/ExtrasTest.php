@@ -70,7 +70,9 @@ it('puts the words, the icons and the script tags at the end of the page', funct
 
     expect($html)->toContain('<style>')
         ->toContain('data-sharely-words=')
-        ->toContain('<template data-sharely-icons>')
+        ->toContain('<span hidden data-sharely-icons>')
+        // Teme drops a template from a plugin's markup, and the scripts' icons with it.
+        ->not->toContain('<template')
         ->toContain('<svg data-network="x"')
         ->toContain('<script src="/sharely/assets/actions.js" defer></script>')
         ->toContain('<script src="/sharely/assets/highlight.js" defer></script>')

@@ -2,6 +2,48 @@
 
 All notable changes to Sharely. Versions follow semantic versioning.
 
+## 1.2.0 (not released yet)
+
+Better buttons. A site that updates keeps every choice it made: its colors,
+shape, alignment and counts mean what they did.
+
+### Added
+
+- **Six looks** to start from: Classic, Soft, Joined, Outline, Quiet and Your
+  site, chosen from pictures (#3). Shape and alignment are chosen from pictures
+  too.
+- **One color you choose** for every button, beside the networks' colors, the
+  site's accent and the text color (#3).
+- **Counts for each place:** nothing, only a total, or a count on each button,
+  set apart for articles and for the floating bar (#5).
+- **Spread out**, a fifth alignment (#6).
+- **Follow buttons** for Instagram, YouTube, TikTok, Twitch, Discord, GitHub,
+  Medium, Patreon, SoundCloud, Spotify and Vimeo, and for anywhere else with a
+  name and color of your own (#7).
+- The network's name appears when someone points at an icon, or reaches it by
+  keyboard (#4).
+- The Novashare import brings over its button style, its counts for each place,
+  and profiles on the new networks.
+
+### Changed
+
+- **Each network's real mark**, all the same size, in place of simplified
+  shapes (#1). They are Simple Icons' (CC0).
+- **White icons on every network's color.** A color is darkened only until
+  white can be read on it, where some icons used to turn black. On a dark page,
+  black brands such as X turn light (#2).
+- **Every button in a row is one size,** with counts or without: a count sits
+  under its icon. The total comes first, beside the buttons (#4).
+- Names on buttons use the device's interface font, not the article's (#4).
+- On a phone, More opens as a panel at the bottom of the screen.
+- Needs Teme 4.2 or later, which draws the choices as pictures.
+
+### Fixed
+
+- The highlight bar, quote buttons and pin buttons have their icons again. Teme
+  now leaves `<template>` out of a plugin's markup, and the icons were in one.
+- A button that waits for its script no longer leaves a gap in the row.
+
 ## 1.1.0 (2026-11-22)
 
 Ready for Teme's directory, and for a site to upload as a zip.

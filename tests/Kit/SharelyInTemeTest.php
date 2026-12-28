@@ -48,7 +48,7 @@ it('records an article when it is published, and draws share buttons above it', 
         ->and($html)->toContain('Share on X (opens in a new tab)')
         ->and($html)->toContain('data-sharely-action="copy"')
         ->and($html)->toContain('<script src="/sharely/assets/actions.js"')
-        ->and($html)->toContain('<template data-sharely-icons');
+        ->and($html)->toMatch('/<span hidden(="")? data-sharely-icons(="")?><svg data-network="/');
 
     $plugin = sharely($this);
     $plugin->changeSettings(['highlight' => true]);
@@ -206,6 +206,50 @@ it('uses the saved settings for the buttons and the redirect', function (): void
 
     expect($this->fetch('/sharely/go/facebook/'.$item->id)->headers->get('location'))
         ->toContain(rawurlencode('utm_source=facebook'));
+});
+
+it('saves and draws every look, alignment and shape through Teme’s own checks', function (): void {
+    $plugin = sharely($this)->enable();
+    $path = (string) parse_url((string) $this->publish('Roses in every look')->url, PHP_URL_PATH);
+
+    foreach ([['soft', 'spread', 'pill'], ['joined', 'fill', 'square'], ['outline', 'end', 'circle'], ['quiet', 'center', 'rounded']] as [$look, $align, $shape]) {
+        $plugin->changeSettings(['look' => $look, 'align' => $align, 'shape' => $shape]);
+
+        expect($this->fetch($path)->getContent())
+            ->toContain("sharely--look-{$look} sharely--{$shape} ")
+            ->toContain("sharely--align-{$align}");
+    }
+
+    // The stylesheet reaches the page whole, dark pages included.
+    expect($this->fetch($path)->getContent())
+        ->toContain(':root[data-scheme=dark] .sharely--brand .sharely__btn--x{')
+        ->toContain('.sharely--look-quiet .sharely__btn{');
+});
+
+it('keeps an outlined site outlined, with no total, after it updates', function (): void {
+    $plugin = sharely($this)->enable();
+    $plugin->changeSettings(['colors' => 'plain', 'show_counts' => true, 'show_total' => false, 'min_count' => 0]);
+    $item = $this->publish('Roses as they were');
+    DB::table('sharely_clicks')->insert(['item_id' => $item->id, 'network' => 'x', 'day' => now()->format('Y-m-d'), 'clicks' => 40]);
+
+    expect($this->fetch((string) parse_url((string) $item->url, PHP_URL_PATH))->getContent())
+        ->toContain('sharely--look-classic sharely--rounded sharely--medium sharely--icons sharely--plain')
+        ->toContain('<span class="sharely__count" aria-hidden="true">40</span>')
+        ->not->toContain('<p class="sharely__total">');
+});
+
+it('draws a custom profile in its own color', function (): void {
+    $plugin = sharely($this)->enable();
+    $plugin->changeSettings(['follow_place' => 'after-content', 'follow' => [
+        ['network' => 'custom', 'address' => 'https://pixelfed.social/@site', 'name' => 'Pixelfed', 'color' => '#6d28d9'],
+        ['network' => 'youtube', 'address' => 'https://www.youtube.com/@site'],
+    ]]);
+    $item = $this->publish('Follow the roses');
+
+    expect($this->fetch((string) parse_url((string) $item->url, PHP_URL_PATH))->getContent())
+        ->toContain('Follow us on Pixelfed (opens in a new tab)')
+        ->toContain('.sharely__btn--custom-1{--sharely-c:#6d28d9;')
+        ->toContain('Follow us on YouTube (opens in a new tab)');
 });
 
 it('runs its jobs', function (): void {

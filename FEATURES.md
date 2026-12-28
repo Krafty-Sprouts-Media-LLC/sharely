@@ -1,4 +1,4 @@
-# Features: Novashare 1.5.6 and Sharely 1.1.0
+# Features: Novashare 1.5.6 and Sharely 1.2.0
 
 Every feature of the WordPress plugin Novashare (read for its behavior only;
 no code, markup, CSS, icons or wording were taken), and what Sharely does.
@@ -13,8 +13,8 @@ socket, with its FINDINGS number).
 |---|---|
 | 27 share networks and utilities (X, Facebook, LinkedIn, Bluesky, Threads, Mastodon, WhatsApp, Telegram, Reddit, Pinterest, Flipboard, Tumblr, Buffer, LINE, Messenger, VK, Hacker News, Email, SMS, Print, Copy, Pocket, Mix, Xing, Yummly, Subscribe, Share window) | **Different.** The 22 on the original list, plus the device's own share sheet. Pocket left out: it closed in July 2025 (D-06). Mix, Xing, Yummly and Subscribe left out (not asked for; Subscribe is a follow link in Sharely). |
 | Each network on or off, in a chosen order | **Same**, as a reorderable list (Teme's repeater, Move up and Move down). |
-| Icons from Font Awesome | **Better.** Drawn fresh for Sharely as small inline SVGs; no icon font, nothing loaded from elsewhere. |
-| Brand colors | **Better.** Each button's text color is worked out for contrast (WCAG), so WhatsApp's green gets dark text. |
+| Icons from Font Awesome | **Same**: each network's own mark, from Simple Icons (CC0), as small inline SVGs, all one size. |
+| Brand colors | **Better.** White can be read on every one (WCAG AA): a color is darkened only as far as it takes. Black brands turn light on a dark page. |
 | Copy link: copies, then shows a browser alert | **Better.** Copies, and tells screen-reader users "Link copied" in a polite status; the icon turns into a check mark. The button only appears when the browser can copy. |
 | Print | **Same**, hidden without a script; Sharely's buttons also hide when printing. |
 | Share window (modal of all networks) | **Different.** A More button made of `<details>`: opens the rest with no script, keyboard and screen-reader friendly. |
@@ -28,7 +28,7 @@ socket, with its FINDINGS number).
 | Above, below, both or none; per post type | **Same**, through Teme's article insertions; Posts and Pages to check, other types typed (W-15). |
 | In feeds and archives | **Teme already does this**: Teme never puts insertions in feeds or the Markdown version; Sharely's buttons are on articles only. |
 | Hide above or below a breakpoint | **Different.** A separate phone set with its own width; each set shows on one side of it. |
-| Six styles, colors per state, button margin, columns | **Different.** Shape (square, rounded, pill, circle), size, icons or labels, colors (network colors, the site's accent from Settings › Design, or outlined in the theme's colors), alignment including "fill the width"; all drawn with the theme's tokens so it fits any theme. No per-color pickers. |
+| Six styles, colors per state, button margin, columns | **Different.** Six looks chosen from pictures, four shapes, three sizes, icons or names, the networks' colors, the site's accent, the text color or one of your own, and five alignments; all drawn with the theme's tokens so it fits any theme. Icon and hover colors are worked out, not chosen. |
 | Call-to-action line above | **Same**: a heading, which also names the group for screen readers. |
 | Shortcode and block for buttons anywhere | **Can't yet**: a plugin can't add an editor card (W-01). |
 | Per-post "hide inline buttons" | **Different.** "No share buttons on this item" in the editor's Sharing panel (W-02). Core's "No inserted content" also works, for every plugin at once. |
@@ -49,7 +49,7 @@ socket, with its FINDINGS number).
 | Counts fetched while the page loads | **Better.** Never at page load: a scheduled job (hourly, daily or weekly, chosen in the settings) or the "Refresh share counts now" button. |
 | Facebook (app token), Pinterest, Buffer, Reddit, Tumblr, VK, Yummly | **Different.** Facebook (an access token kept as a secret, sent in a header), Pinterest, Reddit and Hacker News, each checked on its own and off by default. Buffer, Tumblr and VK no longer answer; Yummly isn't a network Sharely has. |
 | — | **Better.** Sharely's own count of share clicks, off until turned on, kept on the site with no cookies and no addresses: item, network, day, number, and limited to one counted click per article per address in ten minutes (D-03). Shown for networks Sharely doesn't ask (D-05). |
-| Minimum count, total, counts on buttons | **Same.** |
+| Minimum count, total, counts on buttons, apart for inline and floating | **Better.** The same choices, and a count is always in view: Novashare shows it in place of the icon when someone points at it. |
 | A stored count never goes down | **Same.** |
 | Recover counts from http/https, an old permalink structure, an old domain, up to 5 URLs a post | **Better.** Every address an item has had on Teme is recorded as it changes, plus the http/https twin of each and the old domain, so counts follow a moved item with nothing typed. An old WordPress permalink pattern isn't needed: imported items keep their addresses. |
 | Refresh one post's counts; purge all counts | **Different.** Refresh all now from the settings page; counts go with a deleted item. Purge: Teme's "remove data" for the plugin. |
@@ -78,8 +78,8 @@ socket, with its FINDINGS number).
 
 | Novashare | Sharely |
 |---|---|
-| Widget, block and shortcode with 60 networks | **Different.** The site's profiles on the same networks as sharing, plus RSS (the site's own feed) and email, placed before or after a theme region, or after each article (W-09: not inside a region). |
-| Custom SVG networks, colors per widget | **Different.** Network colors; the shape follows the share buttons. |
+| Widget, block and shortcode with 60 networks | **Different.** 27 places, email and the site's own feed among them, placed before or after a theme region, or after each article (W-09: not inside a region). |
+| Custom SVG networks, colors per widget | **Different.** Anywhere else, with a name and color of its own and a globe for an icon. The look follows the share buttons. |
 | — | **Better.** Profile links carry `rel="me"`, so Mastodon and others can verify the site. |
 
 ## Per-item options

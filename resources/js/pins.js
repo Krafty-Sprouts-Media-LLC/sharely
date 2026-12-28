@@ -14,7 +14,7 @@
     const template = marker.dataset.sharelyTemplate || '';
     const min = parseInt(marker.dataset.sharelyMin || '0', 10) || 0;
     const corner = /^(top|bottom)-(start|end)$/.test(marker.dataset.sharelyCorner || '') ? marker.dataset.sharelyCorner : 'top-start';
-    const icons = document.querySelector('template[data-sharely-icons]');
+    const icons = document.querySelector('[data-sharely-icons]');
     if (!root || !template) return;
 
     const media = (img) => new URL(img.currentSrc || img.src, document.baseURI).href;
@@ -50,7 +50,7 @@
       link.target = '_blank';
       link.rel = 'noopener nofollow';
       link.setAttribute('aria-label', label(img));
-      const svg = icons && icons.content.querySelector('svg[data-network="pin"]');
+      const svg = icons && icons.querySelector('svg[data-network="pin"]');
       if (svg) {
         const copy = svg.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');

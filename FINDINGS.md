@@ -5,6 +5,42 @@ Sharely, and every missing socket ("wall"): what I expected, and what Sharely
 does instead. Nothing here was worked around by changing Teme. Read against
 Teme `main` at 4fbb9d48 (November 17, 2026), contracts 1.0.0.
 
+## Checked again (December 28, 2026)
+
+Read against Teme 4.9.13 and the 4.11.0 release. The walls below were written
+in November against Teme 1.0; many are gone. What to do about each is on
+Sharely's issue list, by version.
+
+**Gone:**
+
+- W-01, W-09: a plugin can offer cards in articles and in a theme's regions.
+- W-04: a plugin can add attributes to core's cards, images included.
+- W-06: a route's handler can ask for `SettingsReader`.
+- W-07: a job can tell the page cache what changed (`InsertionsChanged`).
+- W-12: an editor panel can show rows and a preview (`PanelView`).
+- W-13: `ArticleFacts` has the title, social title and description.
+- W-15, W-16: a `type` setting takes several types, and a repeater takes `url`.
+
+**Decided against:** W-08 (temecms/teme#475). A theme offers its own share
+buttons as a setting, and the person turns them off.
+
+**Still open, filed on Teme:**
+
+| Gap | Issue | Until it's there |
+|---|---|---|
+| W-05: a fixed bar only below a width (a minimum exists, no maximum) | temecms/teme#1906 | The floating bar is a rail, or a bottom bar on every screen |
+| W-18: a plugin's own page can't save a repeater | temecms/teme#1907 | Networks are chosen on Teme's settings page |
+| W-19: no preview in the site's theme | temecms/teme#1908 | A preview would use sample colors and fonts |
+| W-20: no reorderable list in the component kit | temecms/teme#1909 | Teme's own Move up and Move down |
+
+**Changed under Sharely:** Teme now drops `<template>` from a plugin's markup
+(a security fix). Sharely's scripts kept their icons in one, so the highlight,
+quote and pin buttons lost them until 1.2.0, which uses a hidden `<span>`. The
+kit test for it failed at once, but nobody ran the kit tests after Teme
+updated: run them on each new Teme.
+
+Not checked again: W-02, W-03, W-10, W-11, W-14, W-17 and the handbook notes.
+
 ## Walls (missing sockets)
 
 ### W-01 A plugin can't add a card to the editor

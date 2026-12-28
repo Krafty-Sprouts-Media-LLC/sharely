@@ -38,11 +38,14 @@ it('turns black brands light on a dark page, and leaves the others their color',
 
 it('keeps the colored icons of the soft and outlined looks readable on light and dark pages', function (string $color): void {
     foreach (['#ffffff', Palette::LIGHT_PAGE] as $page) {
-        expect(Contrast::ratio(Palette::light($color)['ink'], Contrast::mix($page, $color, 0.12)))->toBeGreaterThanOrEqual(4.5);
+        $shades = Palette::light($color);
+        // The stylesheet tints the page with the button's own color, `c`.
+        expect(Contrast::ratio($shades['ink'], Contrast::mix($page, $shades['c'], 0.12)))->toBeGreaterThanOrEqual(4.5);
     }
 
     foreach (['#000000', Palette::DARK_PAGE] as $page) {
-        expect(Contrast::ratio(Palette::dark($color)['ink'], Contrast::mix($page, $color, 0.2)))->toBeGreaterThanOrEqual(4.5);
+        $shades = Palette::dark($color);
+        expect(Contrast::ratio($shades['ink'], Contrast::mix($page, $shades['c'], 0.2)))->toBeGreaterThanOrEqual(4.5);
     }
 })->with(array_map(static fn (Network $n): string => $n->color, Networks::all()));
 

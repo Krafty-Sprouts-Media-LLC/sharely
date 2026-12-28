@@ -3,7 +3,7 @@
 Share buttons for TemeCMS that fit your theme, work without JavaScript, and
 count shares without watching your readers.
 
-By Krafty Sprouts Media, LLC · version 1.1.0 · needs Teme 1.3.1 or later ·
+By Krafty Sprouts Media, LLC · version 1.2.0 · needs Teme 4.2 or later ·
 GPL-2.0-or-later.
 
 ## What it does
@@ -11,6 +11,8 @@ GPL-2.0-or-later.
 - **Share buttons in your articles**: above, below or both, on the content
   types you choose. Each is a plain link to the network's own share page,
   so it works with scripts off.
+- **Six looks**: Classic, Soft, Joined, Outline, Quiet and Your site, each with
+  the shape, size, colors and alignment you choose, on light and dark pages.
 - **A floating share bar** on the left or right of wide screens, or along
   the bottom. Teme draws it with a label and a close button.
 - **A different set for phones**, shown below a width you choose, such as
@@ -50,12 +52,15 @@ GPL-2.0-or-later.
 X, Facebook, LinkedIn, Bluesky, Threads, Mastodon, WhatsApp, Telegram,
 Reddit, Pinterest, Flipboard, Tumblr, Buffer, LINE, Messenger (phones only),
 VK, Hacker News, email, text message, print, copy link, and the device's own
-share menu. Follow buttons can also link to your site's feed. Pocket is not
-offered: it closed in July 2025.
+share menu. Pocket is not offered: it closed in July 2025.
+
+Follow buttons can also link to Instagram, YouTube, TikTok, Twitch, Discord,
+GitHub, Medium, Patreon, SoundCloud, Spotify, Vimeo, your site's feed, or
+anywhere else, with a name and color of your own.
 
 ## Install
 
-Sharely needs Teme 1.3.1 or later. Open **Plugins › Add plugin**, then either:
+Sharely needs Teme 4.2 or later. Open **Plugins › Add plugin**, then either:
 
 - **From Teme's directory**: choose the **Directory** tab, find Sharely and
   install it.
@@ -82,8 +87,8 @@ Under Settings › Plugin settings › Sharely (or Tools › Sharely):
 |---|---|
 | Where the buttons show | Above, below, both or nowhere; Posts, Pages and other content types; the floating bar; a heading |
 | Networks | The share buttons in order; a More button after so many; a different set on phones and the width that counts as a phone |
-| How the buttons look | Shape, size, icons or icons and names, colors (network colors, your site's accent from Settings › Design, or outlined in your theme's colors), alignment |
-| Share counts | Count share clicks (off by default); show counts and the total; hide counts below a number; ask networks for their counts, which ones, and how often; a Facebook access token; your site's old address |
+| How the buttons look | Look, colors (network colors, your site's accent from Settings › Design, your theme's text color, or one you choose), shape, alignment, size, icons or icons and names |
+| Share counts | Count share clicks (off by default); show counts to readers, and what articles and the floating bar each show; hide counts below a number; ask networks for their counts, which ones, and how often; a Facebook access token; your site's old address |
 | Pinterest | Pin buttons on images, the smallest image to pin, the corner; let readers pick the image |
 | Quotes and highlights | Highlight to share and its networks; share buttons on quotes |
 | Follow buttons | Your profiles; where they show; a heading |
@@ -157,6 +162,10 @@ Copyright © 2026 Krafty Sprouts Media, LLC. Sharely is free software, released
 under the GNU General Public License, version 2 or (at your option) any later
 version: see [LICENSE](LICENSE). It was written fresh. It takes nothing from
 Novashare or any other plugin: no code, markup, styles, icons or wording.
+
+The networks' marks come from [Simple Icons](https://simpleicons.org), given
+to the public domain (CC0 1.0). Each mark is still its owner's trademark, and
+using it here doesn't mean they endorse Sharely.
 
 ## Accessibility
 

@@ -122,6 +122,7 @@ final class Styles
 .sharely--look-joined :is(.sharely__list--main,.sharely__list--phone){--sharely-gap:0px}
 .sharely--look-joined :is(.sharely__list--main,.sharely__list--phone)>.sharely__item .sharely__btn{border-radius:0;min-width:calc(var(--sharely-h)*1.25)}
 .sharely--look-joined .sharely__btn:active{transform:none}
+@media (max-width:30rem){.sharely--look-joined.sharely--icons.sharely--inline :is(.sharely__list--main,.sharely__list--phone){flex-wrap:nowrap}.sharely--look-joined.sharely--icons.sharely--inline :is(.sharely__list--main,.sharely__list--phone)>.sharely__item{flex:0 1 calc(var(--sharely-h)*1.25);min-width:0}.sharely--look-joined.sharely--icons.sharely--inline :is(.sharely__list--main,.sharely__list--phone)>.sharely__item :is(.sharely__btn,.sharely__more){min-width:0;width:100%}.sharely--look-joined.sharely--icons.sharely--inline .sharely__row>:not(.sharely__total){flex:1;min-width:0}}
 .sharely--look-joined :is(.sharely__list--main,.sharely__list--phone)>.sharely__item:first-child .sharely__btn{border-start-start-radius:var(--sharely-radius);border-end-start-radius:var(--sharely-radius)}
 .sharely--look-joined :is(.sharely__list--main,.sharely__list--phone)>.sharely__item:last-child .sharely__btn{border-start-end-radius:var(--sharely-radius);border-end-end-radius:var(--sharely-radius)}
 .sharely--look-joined.sharely--floating:not(.sharely--bar) .sharely__list>.sharely__item:first-child .sharely__btn{border-radius:var(--sharely-radius) var(--sharely-radius) 0 0}
@@ -142,7 +143,7 @@ final class Styles
 .sharely__more{position:relative}
 .sharely__more[open]>.sharely__list{position:absolute;z-index:20;inset-inline-start:0;top:calc(100% + .5rem);width:max-content;min-width:12rem;gap:.125rem;padding:.375rem;flex-direction:column;flex-wrap:nowrap;background:var(--teme-base,#fff);border:1px solid var(--teme-rule,#ddd);border-radius:.75rem;box-shadow:0 .5rem 1.5rem rgb(0 0 0/.18)}
 .sharely__item--late .sharely__more[open]>.sharely__list{inset-inline:auto 0}
-.sharely .sharely__more[open]>.sharely__list .sharely__btn{--sharely-bg:transparent;--sharely-fg:var(--sharely-ink);--sharely-line:transparent;flex-direction:row;width:100%;min-height:2.5rem;gap:.75em;justify-content:flex-start;padding:0 .75rem;border-radius:.5rem}
+.sharely .sharely__more>.sharely__list .sharely__btn{--sharely-bg:transparent;--sharely-fg:var(--sharely-ink);--sharely-line:transparent;flex-direction:row;width:100%;min-height:2.5rem;gap:.75em;justify-content:flex-start;padding:0 .75rem;border-radius:.5rem}
 .sharely .sharely__more[open]>.sharely__list .sharely__btn:hover{background:color-mix(in srgb,var(--sharely-c) var(--sharely-tint),var(--teme-base,#fff));color:var(--sharely-ink)}
 .sharely .sharely__more[open]>.sharely__list .sharely__label{display:block;position:static;padding:0;background:none;color:var(--teme-contrast,#111);font-size:.875rem;translate:none;animation:none}
 .sharely .sharely__more[open]>.sharely__list .sharely__count{margin-inline-start:auto;color:var(--teme-contrast,#111);font-size:.75rem}

@@ -22,7 +22,7 @@
     const templates = json(marker, 'data-sharely-templates', {});
     const labels = json(marker, 'data-sharely-labels', {});
     const url = marker.dataset.sharelyUrl || location.href;
-    const icons = document.querySelector('template[data-sharely-icons]');
+    const icons = document.querySelector('[data-sharely-icons]');
     if (!root || !networks.length) return;
 
     // Everything the script adds stays inside a landmark: the page's main, else the article.
@@ -37,7 +37,7 @@
     };
 
     const icon = (network) => {
-      const svg = icons && icons.content.querySelector('svg[data-network="' + network + '"]');
+      const svg = icons && icons.querySelector('svg[data-network="' + network + '"]');
       if (!svg) return null;
       const copy = svg.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');

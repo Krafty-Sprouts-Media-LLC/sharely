@@ -48,12 +48,14 @@ final class Palette
     public static function light(string $hex, bool $chosen = false): array
     {
         $keep = $chosen && Contrast::luminance($hex) > 0.4;
+        $c = $keep ? $hex : Contrast::adjust($hex, '#000000', '#ffffff', 3.0);
 
         return [
-            'c' => $keep ? $hex : Contrast::adjust($hex, '#000000', '#ffffff', 3.0),
+            'c' => $c,
             't' => $keep ? $hex : Contrast::adjust($hex, '#000000', '#ffffff', 4.5),
             'on' => $keep ? self::BLACK : '#ffffff',
-            'ink' => Contrast::adjust($hex, '#000000', Contrast::mix(self::LIGHT_PAGE, $hex, 0.12), 4.5),
+            // Read against the tint the stylesheet mixes from `c`.
+            'ink' => Contrast::adjust($hex, '#000000', Contrast::mix(self::LIGHT_PAGE, $c, 0.12), 4.5),
         ];
     }
 
@@ -69,10 +71,11 @@ final class Palette
     public static function dark(string $hex, bool $chosen = false): array
     {
         $black = Contrast::luminance($hex) < 0.03;
+        $shades = $black ? ['c' => self::PALE, 't' => self::PALE, 'on' => self::BLACK] : self::light($hex, $chosen);
 
         return [
-            ...($black ? ['c' => self::PALE, 't' => self::PALE, 'on' => self::BLACK] : self::light($hex, $chosen)),
-            'ink' => Contrast::adjust($hex, '#ffffff', Contrast::mix(self::DARK_PAGE, $hex, 0.2), 4.5),
+            ...$shades,
+            'ink' => Contrast::adjust($black ? self::PALE : $hex, '#ffffff', Contrast::mix(self::DARK_PAGE, $shades['c'], 0.2), 4.5),
         ];
     }
 

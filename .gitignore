@@ -1,6 +1,7 @@
 /vendor/
 /.phpunit.cache/
 /.phpunit.result.cache
+/phpunit.local.xml
 composer.lock
 .env
 
