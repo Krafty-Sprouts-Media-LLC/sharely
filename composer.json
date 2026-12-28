@@ -10,7 +10,7 @@
     },
     "require": {
         "php": "^8.4",
-        "teme/contracts": "^1.3"
+        "teme/contracts": "^1.37"
     },
     "require-dev": {
         "pestphp/pest": "^4.0"

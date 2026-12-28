@@ -30,6 +30,7 @@ if ($directory === null || ! is_file($directory.'/vendor/autoload.php')) {
 
 require $directory.'/vendor/autoload.php';
 
+use Teme\Directory\GitHub\GitHubApi;
 use Teme\Directory\Listings\Listing;
 use Teme\Directory\Packages\Archive;
 use Teme\Directory\Packages\ImageFetcher;
@@ -62,6 +63,8 @@ if ($status !== 0) {
 }
 
 $tags = array_values(array_filter(array_map(static fn (string $line): string => substr((string) strrchr($line, '/'), 1), $refs)));
+// From Teme 2, requires.teme names the version of Teme's plugin kit, which each release's composer.json gives.
+$kit = static fn (string $tag): ?string => GitHubApi::kitVersion((string) @file_get_contents('https://raw.githubusercontent.com/temecms/teme/'.rawurlencode($tag).'/composer.json'));
 $fetcher = new class implements ImageFetcher
 {
     public function fetch(string $url): ?string
@@ -75,7 +78,7 @@ $inspection = (new PackageInspector($directory.'/schema', 'https://temecms.githu
     new Listing((string) $composer['name'], $m[1], $m[2], (string) $listing['kind'], $listing['categories'], (bool) $listing['picked']),
     $version,
     'v'.$version,
-    TemeVersions::fromTags($tags),
+    TemeVersions::fromTags($tags, $kit),
 );
 
 unlink($zip);
