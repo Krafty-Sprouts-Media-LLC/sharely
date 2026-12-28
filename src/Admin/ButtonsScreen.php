@@ -139,7 +139,7 @@ final class ButtonsScreen
     {
         $networks = array_map(
             static fn (string $id): array => ['network' => $id],
-            array_slice(array_values(array_diff($config->networks, ['copy', 'print', 'sheet', 'sms', 'email'])) ?: ['x', 'facebook', 'whatsapp'], 0, 5),
+            array_slice(array_values(array_diff($config->networks, ['copy', 'print', 'sheet', 'sms', 'email'])) ?: ['x', 'facebook', 'whatsapp'], 0, 4),
         );
         $html = [];
 

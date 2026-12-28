@@ -192,20 +192,18 @@ export default function Report() {
                 h(
                     'ul',
                     { className: 'shs-where' },
-                    shown.networks
-                        .slice(0, 8)
-                        .map((network) =>
-                            h(
-                                'li',
-                                { key: network.id, style: { '--c': network.color } },
-                                h('span', { 'aria-hidden': true, ...icon(network.icon) }),
-                                h('span', null, network.name),
-                                h('i', {
-                                    style: { width: (network.clicks / top.clicks) * 100 + '%' },
-                                }),
-                                h('b', null, number(network.clicks)),
-                            ),
+                    shown.networks.slice(0, 8).map((network) =>
+                        h(
+                            'li',
+                            { key: network.id, style: { '--c': network.color } },
+                            h('span', { 'aria-hidden': true, ...icon(network.icon) }),
+                            h('span', null, network.name),
+                            h('i', {
+                                style: { width: (network.clicks / top.clicks) * 100 + '%' },
+                            }),
+                            h('b', null, number(network.clicks)),
                         ),
+                    ),
                 ),
             ),
             h(

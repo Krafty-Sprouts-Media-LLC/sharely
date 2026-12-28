@@ -1,4 +1,4 @@
-# Features: Novashare 1.5.6 and Sharely 1.2.0
+# Features: Novashare 1.5.6 and Sharely 1.3.0
 
 Every feature of the WordPress plugin Novashare (read for its behavior only;
 no code, markup, CSS, icons or wording were taken), and what Sharely does.
@@ -17,7 +17,7 @@ socket, with its FINDINGS number).
 | Brand colors | **Better.** White can be read on every one (WCAG AA): a color is darkened only as far as it takes. Black brands turn light on a dark page. |
 | Copy link: copies, then shows a browser alert | **Better.** Copies, and tells screen-reader users "Link copied" in a polite status; the icon turns into a check mark. The button only appears when the browser can copy. |
 | Print | **Same**, hidden without a script; Sharely's buttons also hide when printing. |
-| Share window (modal of all networks) | **Different.** A More button made of `<details>`: opens the rest with no script, keyboard and screen-reader friendly. |
+| Share window (modal of all networks) | **Better.** One Share button in place of the row, or a More button after some: made of `<details>`, so it opens with no script, keyboard and screen-reader friendly. One Share button opens the phone's own share menu where there is one. |
 | — | **Better.** The phone's own share sheet as a button, shown only where the device has one. |
 | Messenger: desktop dialog with a Facebook app ID | **Different.** Messenger's app link, labeled "phones only" in the settings; Sharely needs no Facebook app. |
 
@@ -111,11 +111,12 @@ socket, with its FINDINGS number).
 | Novashare | Sharely |
 |---|---|
 | Settings page with tabs | **Teme already does this**: Sharely declares its settings in sections; Teme draws, checks and records them. |
+| — | **Better.** A Buttons screen with a live preview on one of the site's own articles, in light and dark, computer and phone. The order of the networks is still set on the settings page (a plugin can't save a repeater). |
 | Export, import, restore defaults | **Teme already does this**: settings history. |
 | Clean uninstall | **Teme already does this**: "remove data" drops Sharely's tables. |
 | Multisite network settings | **Can't yet**: Teme has no multisite. |
 | License, updater, promo banner | Not in Sharely. |
-| — | **Better.** A share report in Sharely's own area: share clicks over 30 days and all time, counts the networks report, a chart of clicks a day, and tables of articles and networks shared most. |
+| — | **Better.** A share report: share clicks over 30 days and all time, against the 30 days before, counts the networks report, a chart of clicks a day, where people share, and the articles shared most with each one's mix of networks. |
 | Import from Social Warfare and others (an add-on) | **Different.** Import from Novashare itself, through Teme's WordPress import: its settings and the follow widget. Saved when a person presses "Apply the Novashare settings"; the network lists, follow profiles and tokens are listed to set by hand; per-post data and counts can't come across (W-10). |
 | Accessibility mode | **Better.** Accessible by default: named controls, visible focus, keyboard use, reduced motion; axe finds nothing at 1280 and 375 pixels. |
 | Analytics events | Not in Novashare either; Sharely's report replaces it without tracking. |

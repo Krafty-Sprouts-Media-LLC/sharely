@@ -350,9 +350,13 @@
     font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
-.dark .shs-where :is(svg, i),
+/* Mixed with white, not brightened: a black brand stays black however much it is brightened. */
+.dark .shs-where svg {
+    color: color-mix(in srgb, var(--c), #fff 45%);
+}
+.dark .shs-where i,
 .dark .shs-mix i {
-    filter: brightness(1.35);
+    background: color-mix(in srgb, var(--c), #fff 45%);
 }
 .shs-table {
     width: 100%;

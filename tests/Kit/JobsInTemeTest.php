@@ -121,15 +121,17 @@ it('reports share clicks by article and network', function (): void {
 it('opens the Buttons screen and the report to the right people, and saves through Teme’s own checks', function (): void {
     sharelyJobs($this)->enable();
     $item = $this->publish('Roses to preview on');
-    $as = fn (string $role) => $this->actingAs(\App\Models\User::query()->findOrFail($this->person($role)->id));
+    $people = ['administrator' => $this->person('administrator')->id, 'editor' => $this->person('editor')->id];
+    // Each request from a session of its own: Teme signs out a session that changes hands.
+    $as = fn (string $role) => tap($this)->flushSession()->actingAs(\App\Models\User::query()->findOrFail($people[$role]));
 
     $screen = $as('administrator')->getJson('/admin/plugin/sharely/page/buttons/data')->assertOk()->json('data');
     expect($screen['article'])->toBe($item->url)
         ->and($screen['values']['look'])->toBe('classic')
         ->and($screen['networks'][0]['name'])->toBe('X');
 
-    $saved = $as('administrator')->postJson('/admin/plugin/sharely/page/buttons/actions/save', ['look' => 'soft', 'heading' => 'Pass it on', 'facebook_token' => 'made-up']);
-    expect($saved->json('accepted'))->toBeTrue()
+    $saved = $as('administrator')->postJson('/admin/plugin/sharely/page/buttons/actions/save', ['input' => ['look' => 'soft', 'heading' => 'Pass it on', 'facebook_token' => 'made-up']]);
+    expect($saved->json())->toBe(['accepted' => true, 'reason' => '', 'data' => []])
         ->and(app(\Teme\Contracts\Settings\SettingsReader::class)->string('plugin.sharely', 'look'))->toBe('soft')
         ->and($this->fetch((string) parse_url((string) $item->url, PHP_URL_PATH))->getContent())->toContain('sharely--look-soft')->toContain('Pass it on');
 

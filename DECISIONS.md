@@ -252,6 +252,29 @@ Choices drawn as pictures came in contracts 1.37 (Teme 4.2). An older Teme
 refuses a manifest with a `layout` it doesn't know. Sites on an older Teme
 stay on 1.1.0.
 
+## D-24 Screens of its own, for what Teme's settings page can't show
+
+1.3.0 has its own Buttons and Report screens (`contributes.pages`), which need
+the `admin.code` capability and so a new consent. A preview beside the choices
+can't be built any other way, and the report needs charts Teme's area blocks
+don't draw. The old area is gone: two places for one report would drift. The
+Settings tab stays, and is still the only place for the order of the networks:
+Sharely can't save a repeater itself (temecms/teme#1907).
+
+## D-25 The preview is drawn by the server, on a real article
+
+The Buttons screen opens one of the site's articles in a sandboxed frame that
+can run no script, takes Sharely's pieces out and puts new ones in. Those come
+from `/sharely/preview`, which draws unsaved choices with the same classes a
+page uses, so the preview can't show something readers won't see. The address
+needs a token that only the Buttons screen gives out and that changes every
+day; it saves nothing and answers with made-up counts.
+
+## D-26 The buttons' styles are written to be read, and generated to be sent
+
+`resources/css/buttons.css` is the source. `tools/styles.php` makes the compact
+copy pages carry (`src/Render/Sheet.php`); a test fails when the two differ.
+
 ## D-20 The listing's pictures are drawn by Sharely, on a stand-in page
 
 The screenshots (`art/`) are Sharely's own renderer drawing an article on a

@@ -3,8 +3,8 @@
 Share buttons for TemeCMS that fit your theme, work without JavaScript, and
 count shares without watching your readers.
 
-By Krafty Sprouts Media, LLC · version 1.2.0 · needs Teme 4.2 or later ·
-GPL-2.0-or-later.
+By Krafty Sprouts Media, LLC · version 1.3.0 · needs Teme 4.2 or later ·
+GPL-2.0-or-later · [Sharely in Teme's directory](https://temecms.com/plugins/sharely/)
 
 ## What it does
 
@@ -13,6 +13,10 @@ GPL-2.0-or-later.
   so it works with scripts off.
 - **Six looks**: Classic, Soft, Joined, Outline, Quiet and Your site, each with
   the shape, size, colors and alignment you choose, on light and dark pages.
+- **A live preview**: the Buttons screen shows your choices on one of your own
+  articles, in light and dark, as a computer and as a phone, before you save.
+- **One Share button**, if you prefer it to a row: it opens the phone's own
+  share menu where there is one, and every network everywhere else.
 - **A floating share bar** on the left or right of wide screens, or along
   the bottom. Teme draws it with a label and a close button.
 - **A different set for phones**, shown below a width you choose, such as
@@ -37,7 +41,7 @@ GPL-2.0-or-later.
   own site is one setting; asking Facebook, Pinterest, Reddit or Hacker News
   how often each article was shared there, with a background job, is
   another. Counts follow an article to a new address.
-- **A share report** under Site › Sharely: share clicks over the last 30
+- **A share report** under Plugins › Sharely: share clicks over the last 30
   days and all time, a chart of clicks a day, and which articles and networks
   are shared most.
 - **A Sharing panel in the editor**: preview how the item looks on each
@@ -62,8 +66,8 @@ anywhere else, with a name and color of your own.
 
 Sharely needs Teme 4.2 or later. Open **Plugins › Add plugin**, then either:
 
-- **From Teme's directory**: choose the **Directory** tab, find Sharely and
-  install it.
+- **From [Teme's directory](https://temecms.com/plugins/sharely/)**: choose the
+  **Directory** tab, find Sharely and install it.
 - **From a zip**: download `sharely-<version>.zip` from the
   [latest release](https://github.com/Krafty-Sprouts-Media-LLC/sharely/releases/latest),
   choose the **Upload ZIP** tab, pick the file and confirm with your
@@ -75,19 +79,22 @@ Sharely needs Teme 4.2 or later. Open **Plugins › Add plugin**, then either:
 
 Then enable Sharely under **Plugins** and agree to what it asks for. Sharely
 asks to read content, place buttons in articles and on pages, run background
-jobs, reach the networks you turn on, answer a few addresses of its own, and
-read a WordPress import. Making your own zip from this repository takes one
-command: see [RELEASING.md](RELEASING.md).
+jobs, reach the networks you turn on, answer a few addresses of its own, read a
+WordPress import, and run its own screens in the admin. Updating from 1.2.0 or
+earlier asks you to agree again, because the screens are new. Making your own
+zip from this repository takes one command: see [RELEASING.md](RELEASING.md).
 
 ## Settings
 
-Under Settings › Plugin settings › Sharely (or Tools › Sharely):
+Everything about how the buttons look and where they show is on **Plugins ›
+Sharely › Buttons**, beside a preview. The **Settings** tab next to it holds
+every setting, those and the rest (Tools › Sharely opens it too):
 
 | Section | Settings |
 |---|---|
 | Where the buttons show | Above, below, both or nowhere; Posts, Pages and other content types; the floating bar; a heading |
 | Networks | The share buttons in order; a More button after so many; a different set on phones and the width that counts as a phone |
-| How the buttons look | Look, colors (network colors, your site's accent from Settings › Design, your theme's text color, or one you choose), shape, alignment, size, icons or icons and names |
+| How the buttons look | Look, a row or one Share button, colors (network colors, your site's accent from Settings › Design, your theme's text color, or one you choose), shape, alignment, size, icons or icons and names |
 | Share counts | Count share clicks (off by default); show counts to readers, and what articles and the floating bar each show; hide counts below a number; ask networks for their counts, which ones, and how often; a Facebook access token; your site's old address |
 | Pinterest | Pin buttons on images, the smallest image to pin, the corner; let readers pick the image |
 | Quotes and highlights | Highlight to share and its networks; share buttons on quotes |
@@ -111,8 +118,8 @@ Sharely, or readers see two sets.
 
 Import your WordPress site with Teme's importer while Sharely is enabled, and
 agree to Sharely reading the `novashare` and `widget_novashare_follow_widget`
-options. Then press **Apply the Novashare settings** (on Sharely's settings
-page, or Site › Sharely › Novashare import). Sharely saves what it can and
+options. Then press **Bring them over** on the Buttons screen, or **Apply the
+Novashare settings** on Sharely's Settings tab. Sharely saves what it can and
 lists what to set by hand: the order of your share buttons, your follow
 profiles, and your Bitly and Facebook tokens (which a plugin may never save
 for you). Novashare kept each post's own data and counts in a table of its

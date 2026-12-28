@@ -137,7 +137,7 @@
         ],
         "pages": [
             { "id": "buttons", "label": "Buttons", "icon": "share-2", "place": "content", "entry": "resources/admin/buttons.js", "style": "resources/admin/screens.css" },
-            { "id": "report", "label": "Report", "icon": "chart-line", "place": "content", "entry": "resources/admin/report.js", "style": "resources/admin/screens.css", "permission": "report" }
+            { "id": "report", "label": "Report", "icon": "chart-line", "place": "content", "entry": "resources/admin/report.js", "style": "resources/admin/screens.css", "permission": "plugin.sharely.report" }
         ],
         "editorPanels": [
             { "id": "sharing", "label": "Sharing", "description": "How this item looks when shared, and Sharely's options for it.", "icon": "send", "types": ["post", "page"], "actions": [

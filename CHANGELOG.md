@@ -2,6 +2,30 @@
 
 All notable changes to Sharely. Versions follow semantic versioning.
 
+## 1.3.0 (2026-12-28)
+
+Screens of Sharely's own. A site that updates keeps every setting, and is asked
+once to agree to Sharely running its own admin screens; until someone agrees,
+Teme pauses the plugin.
+
+### Added
+
+- **A Buttons screen** with a live preview on one of your own articles, in
+  light and dark, as a computer and as a phone. Look, places and extras change
+  in the preview as you choose, and nothing is saved until you press Save (#8).
+- **One Share button** in articles, in place of a row: it opens the phone's own
+  share menu where there is one, and every network everywhere else (#11).
+- A link to [Sharely in Teme's directory](https://temecms.com/plugins/sharely/)
+  in the plugin's details.
+
+### Changed
+
+- **A clearer report:** clicks a day, where people share and which articles they
+  share, for the last 30 days or all time, compared with the 30 days before.
+  With counting off, it says so and offers to turn it on (#10).
+- Both screens, and Sharely's settings, are now together under Plugins ›
+  Sharely. The Novashare import is on the Buttons screen.
+
 ## 1.2.0 (2026-12-28)
 
 Better buttons. A site that updates keeps every choice it made: its colors,

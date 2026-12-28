@@ -37,7 +37,13 @@ function Drawn({ css, html }) {
 
     useLayoutEffect(() => {
         const root = at.current.shadowRoot ?? at.current.attachShadow({ mode: 'open' });
-        root.innerHTML = `<style>${css}.sharely{margin:0!important}.sharely__list{flex-wrap:nowrap!important}</style>${html}`;
+        root.innerHTML = `
+            <style>
+                ${css}
+                .sharely { --sharely-h: 1.625rem !important; --sharely-gap: 0.3rem !important; margin: 0 !important; }
+                .sharely__list { flex-wrap: nowrap !important; }
+            </style>
+            ${html}`;
     }, [css, html]);
 
     return h('div', { ref: at, className: 'shs-look', 'aria-hidden': true, inert: true });
@@ -253,8 +259,35 @@ function Networks({ label, networks }) {
 }
 
 /** A page to preview on while the site has no article with buttons, or it can't be read. */
-const samplePage = (words) =>
-    `<!doctype html><html data-scheme="light"><meta charset="utf-8"><style>:root{--teme-base:#fff;--teme-contrast:#1b1d1f;--teme-muted:#5c6165;--teme-rule:#d9dcdf;--teme-accent:#2456c7;--teme-on-accent:#fff}:root[data-scheme=dark]{--teme-base:#16181a;--teme-contrast:#eceef0;--teme-muted:#a5abb0;--teme-rule:#3a3f44;--teme-accent:#8ab0ff;--teme-on-accent:#111}body{margin:0;background:var(--teme-base);color:var(--teme-contrast);font:18px/1.65 Georgia,serif}main{max-width:680px;margin:auto;padding:56px 20px 120px}h1{margin:0 0 20px;font-size:38px;line-height:1.15}</style><main><h1>${words.sampleTitle}</h1><div data-sharely-host>${`<p>${words.sampleText}</p>`.repeat(4)}</div></main></html>`;
+const samplePage = (words) => `<!doctype html>
+    <html data-scheme="light">
+        <meta charset="utf-8">
+        <style>
+            :root {
+                --teme-base: #fff;
+                --teme-contrast: #1b1d1f;
+                --teme-muted: #5c6165;
+                --teme-rule: #d9dcdf;
+                --teme-accent: #2456c7;
+                --teme-on-accent: #fff;
+            }
+            :root[data-scheme='dark'] {
+                --teme-base: #16181a;
+                --teme-contrast: #eceef0;
+                --teme-muted: #a5abb0;
+                --teme-rule: #3a3f44;
+                --teme-accent: #8ab0ff;
+                --teme-on-accent: #111;
+            }
+            body { margin: 0; background: var(--teme-base); color: var(--teme-contrast); font: 18px/1.65 Georgia, serif; }
+            main { max-width: 680px; margin: auto; padding: 56px 20px 120px; }
+            h1 { margin: 0 0 20px; font-size: 38px; line-height: 1.15; }
+        </style>
+        <main>
+            <h1>${words.sampleTitle}</h1>
+            <div data-sharely-host>${`<p>${words.sampleText}</p>`.repeat(4)}</div>
+        </main>
+    </html>`;
 
 /**
  * Takes Sharely's own pieces out of the page in the frame and leaves a place for each new one; null when the
@@ -347,12 +380,12 @@ function Preview({ words, values, article, token, savedPosition, onExpired }) {
     const look = useRef({ phone, dark });
     look.current = { phone, dark };
 
-    const redraw = useCallback(
-        () =>
-            spots.current &&
-            put(spots.current, drawn.current, look.current.phone, look.current.dark),
-        [],
-    );
+    // Answers nothing: as an effect, whatever it answered would be called to clean up.
+    const redraw = useCallback(() => {
+        if (spots.current) {
+            put(spots.current, drawn.current, look.current.phone, look.current.dark);
+        }
+    }, []);
 
     useLayoutEffect(() => {
         const watch = new ResizeObserver(([entry]) =>
@@ -601,11 +634,11 @@ export default function Buttons() {
             }),
         ],
         place: () => [
-            tiles('inline_position'),
+            tiles('inline_position', { width: '9.5rem' }),
             h(
                 'div',
                 { key: 'floating', className: 'shs-group' },
-                tiles('floating'),
+                tiles('floating', { width: '9.5rem' }),
                 h('p', { className: 'shs-help' }, words.floatingHelp),
             ),
             h(

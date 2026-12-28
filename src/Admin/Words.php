@@ -75,7 +75,7 @@ final class Words
             'phone' => __('Phone'),
             'light' => __('Light'),
             'dark' => __('Dark'),
-            'onArticle' => __('Your newest article, with made-up counts.'),
+            'onArticle' => __('One of your own articles, with made-up counts.'),
             'onSample' => __('A sample page, with made-up counts. Publish an article to see it there.'),
             'previewFailed' => __('The preview couldn’t be drawn this time. Your choices still save.'),
             'unsaved' => __('Unsaved changes'),
