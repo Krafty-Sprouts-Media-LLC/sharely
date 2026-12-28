@@ -14,7 +14,9 @@ declare(strict_types=1);
 
 namespace KraftySprouts\Sharely;
 
-use KraftySprouts\Sharely\Admin\Report;
+use KraftySprouts\Sharely\Admin\ButtonsScreen;
+use KraftySprouts\Sharely\Admin\ImportState;
+use KraftySprouts\Sharely\Admin\ReportScreen;
 use KraftySprouts\Sharely\Admin\SharingPanel;
 use KraftySprouts\Sharely\Jobs\ApplyImport;
 use KraftySprouts\Sharely\Jobs\PanelOptions;
@@ -23,17 +25,20 @@ use KraftySprouts\Sharely\Jobs\RefreshCounts;
 use KraftySprouts\Sharely\Jobs\Shorten;
 use KraftySprouts\Sharely\Jobs\SyncItems;
 use KraftySprouts\Sharely\Render\Placer;
+use KraftySprouts\Sharely\Routes\Guard;
+use KraftySprouts\Sharely\Routes\SiteKeys;
 use KraftySprouts\Sharely\Sharing\Config;
 use KraftySprouts\Sharely\Store\Items;
 use KraftySprouts\Sharely\Store\State;
-use Teme\Contracts\Admin\HasPluginArea;
-use Teme\Contracts\Admin\PluginArea;
+use Teme\Contracts\Admin\HasPluginPages;
+use Teme\Contracts\Admin\PageRequest;
 use Teme\Contracts\Content\ContentDeleted;
 use Teme\Contracts\Content\ContentPublished;
 use Teme\Contracts\Content\ContentReader;
 use Teme\Contracts\Content\ContentTrashed;
 use Teme\Contracts\Content\ContentUnpublished;
 use Teme\Contracts\Content\ReadRefused;
+use Teme\Contracts\Content\WriteRefused;
 use Teme\Contracts\Editor\HasEditorPanels;
 use Teme\Contracts\Hooks\Hooks;
 use Teme\Contracts\Http\OutboundHttp;
@@ -44,6 +49,7 @@ use Teme\Contracts\Insertions\PageInsertionContributor;
 use Teme\Contracts\Jobs\Jobs;
 use Teme\Contracts\Jobs\PluginHasJobs;
 use Teme\Contracts\Jobs\QueueOptions;
+use Teme\Contracts\Plugins\ActionAnswer;
 use Teme\Contracts\Plugins\Plugin;
 use Teme\Contracts\Settings\PluginSettingsWriter;
 use Teme\Contracts\Settings\SecretReader;
@@ -60,7 +66,7 @@ use Throwable;
  *
  * @since 1.0.0
  */
-final class Sharely implements HasEditorPanels, HasPluginArea, InsertionContributor, PageInsertionContributor, Plugin, PluginHasJobs
+final class Sharely implements HasEditorPanels, HasPluginPages, InsertionContributor, PageInsertionContributor, Plugin, PluginHasJobs
 {
     /** The plugin's settings group: `plugin.` and the plugin's code. @since 1.0.0 */
     public const string GROUP = 'plugin.sharely';
@@ -124,10 +130,47 @@ final class Sharely implements HasEditorPanels, HasPluginArea, InsertionContribu
         ];
     }
 
-    /** @since 1.0.0 */
-    public function pluginArea(): PluginArea
+    /** @since 1.3.0 */
+    public function pageProps(string $page, PageRequest $request): array
     {
-        return new Report;
+        $saved = $this->settings->group(self::GROUP);
+        $config = Config::fromSettings($saved);
+
+        return match ($page) {
+            'buttons' => [
+                ...ButtonsScreen::props($saved, (new Items)->newestAddress($config->types), (new Guard(new SiteKeys))->previewToken()),
+                'import' => ImportState::now(),
+            ],
+            'report' => ReportScreen::props($config->countClicks),
+            default => [],
+        };
+    }
+
+    /** @since 1.3.0 */
+    public function pageAct(string $page, string $action, array $input, PageRequest $request): ActionAnswer
+    {
+        try {
+            switch ("{$page}.{$action}") {
+                case 'buttons.save':
+                    $this->writer->write(ButtonsScreen::accepted($input), $request->personId);
+                    break;
+                case 'report.count':
+                    $this->writer->write(['count_clicks' => true], $request->personId);
+                    break;
+                case 'buttons.import':
+                    $this->jobs->queue('apply-import', [], __('Apply the settings imported from Novashare'), new QueueOptions(uniqueKey: 'apply-import'));
+                    break;
+                case 'buttons.dismiss':
+                    ImportState::dismiss();
+                    break;
+                default:
+                    return ActionAnswer::refused(__('Sharely has no such action.'));
+            }
+        } catch (WriteRefused $refused) {
+            return ActionAnswer::refused($refused->getMessage());
+        }
+
+        return ActionAnswer::accepted();
     }
 
     /** @since 1.0.0 */

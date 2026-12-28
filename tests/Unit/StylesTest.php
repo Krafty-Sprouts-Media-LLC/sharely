@@ -121,6 +121,12 @@ it('shows focus, respects reduced motion and hides itself in print', function ()
         ->toContain('@media print{.sharely');
 });
 
+it('writes the rules in resources/css/buttons.css, and nothing else', function (): void {
+    exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__, 2).'/tools/styles.php').' --check', $out, $status);
+
+    expect($status)->toBe(0, 'Run php tools/styles.php: src/Render/Sheet.php is out of date.');
+});
+
 it('never closes its style element early', function (): void {
     expect(Styles::css(Config::fromSettings([])))->not->toContain('</style');
 });

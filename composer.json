@@ -1,6 +1,7 @@
 {
     "name": "krafty-sprouts/sharely",
     "description": "Sharely for TemeCMS: share buttons, a floating share bar, share counts kept on the site, Pinterest, highlight-to-share and follow buttons.",
+    "homepage": "https://temecms.com/plugins/sharely/",
     "type": "teme-plugin",
     "license": "GPL-2.0-or-later",
     "authors": [{ "name": "Krafty Sprouts Media, LLC" }],

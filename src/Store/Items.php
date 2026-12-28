@@ -130,6 +130,20 @@ final class Items
     }
 
     /**
+     * The address of the item last published or changed that shows share
+     * buttons, or empty when there is none.
+     *
+     * @param  list<string>  $types  the content types that get buttons
+     *
+     * @since 1.3.0
+     */
+    public function newestAddress(array $types): string
+    {
+        return (string) Db::table('sharely_items')->where('published', true)->where('off', false)->where('url', '<>', '')
+            ->whereIn('type', $types)->orderByDesc('updated_at')->orderByDesc('id')->value('url');
+    }
+
+    /**
      * One published item as Sharely shares it, or null when it isn't
      * published or has buttons turned off.
      *

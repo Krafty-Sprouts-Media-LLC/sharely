@@ -4,7 +4,8 @@
     "code": "sharely",
     "label": "Sharely",
     "description": "Share buttons in your articles and a floating share bar, follow buttons, highlight-to-share, Pinterest pins and a share report. Counts share clicks on your own site without cookies or addresses. Only if you turn them on, asks Facebook, Pinterest, Reddit or Hacker News for an article's share count, and Bitly for short links.",
-    "version": "1.2.0",
+    "version": "1.3.0",
+    "homepage": "https://temecms.com/plugins/sharely/",
     "requires": {
         "teme": "^1.37"
     },
@@ -17,7 +18,8 @@
         { "path": "art/phone.png", "caption": "A separate set of buttons for phones, including the device's own share menu." },
         { "path": "art/looks.png", "caption": "Six looks to start from, on light and dark pages, with counts, names and five alignments." }
     ],
-    "capabilities": ["content.read", "content.insert", "pages.insert", "jobs", "http", "routes.public", "import.wordpress"],
+    "adminApi": 1,
+    "capabilities": ["content.read", "content.insert", "pages.insert", "jobs", "http", "routes.public", "import.wordpress", "admin.code"],
     "hosts": ["graph.facebook.com", "widgets.pinterest.com", "www.reddit.com", "hn.algolia.com", "api-ssl.bitly.com"],
     "hooks": ["ContentPublished", "ContentUnpublished", "ContentTrashed", "ContentDeleted", "SettingsChanged"],
     "jobs": [
@@ -36,6 +38,7 @@
     "routes": [
         { "id": "go", "method": "GET", "path": "/{code}/go/{network}/{item}", "handler": "KraftySprouts\\Sharely\\Routes\\GoRoute", "where": { "network": "[a-z]{1,20}", "item": "[0-9a-z]{26}" }, "throttle": 60 },
         { "id": "mastodon", "method": "GET", "path": "/{code}/mastodon/{item}", "handler": "KraftySprouts\\Sharely\\Routes\\MastodonRoute", "where": { "item": "[0-9a-z]{26}" } },
+        { "id": "preview", "method": "GET", "path": "/{code}/preview", "handler": "KraftySprouts\\Sharely\\Routes\\PreviewRoute", "throttle": 240 },
         { "id": "asset", "method": "GET", "path": "/{code}/assets/{file}", "handler": "KraftySprouts\\Sharely\\Routes\\AssetRoute", "where": { "file": "[a-z]{2,20}\\.(?:js|css)" }, "cache": { "lifetime": 60 }, "throttle": 240 }
     ],
     "imports": {
@@ -132,58 +135,10 @@
         "permissions": [
             { "id": "report", "label": "See Sharely's share report", "description": "Which articles and networks are shared most, from Sharely's own counts.", "roles": ["editor"] }
         ],
-        "area": {
-            "label": "Shares",
-            "description": "Which articles and networks are shared most.",
-            "permission": "report",
-            "menu": "site",
-            "pages": [
-                { "id": "overview", "label": "Overview", "blocks": [
-                    { "type": "figures", "id": "totals", "items": [
-                        { "id": "clicks-30", "label": "Share clicks, last 30 days", "format": "number" },
-                        { "id": "clicks-all", "label": "Share clicks, all time", "format": "number" },
-                        { "id": "network-counts", "label": "Shares the networks report", "format": "number" },
-                        { "id": "top-network", "label": "Most used network, last 30 days", "format": "text" }
-                    ] },
-                    { "type": "chart", "id": "per-day", "label": "Share clicks a day", "kind": "bar", "series": [ { "id": "clicks", "label": "Share clicks" } ] },
-                    { "type": "table", "id": "top-items", "record": "items", "columns": [
-                        { "id": "title", "label": "Article", "kind": "text" },
-                        { "id": "clicks", "label": "Share clicks", "kind": "number", "sortable": true },
-                        { "id": "counts", "label": "Network counts", "kind": "number", "sortable": true },
-                        { "id": "top", "label": "Top network", "kind": "badge" }
-                    ], "search": true, "perPage": 25 }
-                ] },
-                { "id": "networks", "label": "Networks", "blocks": [
-                    { "type": "table", "id": "top-networks", "record": "networks", "columns": [
-                        { "id": "network", "label": "Network", "kind": "text" },
-                        { "id": "clicks-30", "label": "Last 30 days", "kind": "number", "sortable": true },
-                        { "id": "clicks", "label": "All time", "kind": "number", "sortable": true },
-                        { "id": "counts", "label": "Reported by the network", "kind": "number", "sortable": true }
-                    ], "perPage": 25 }
-                ] },
-                { "id": "import", "label": "Novashare import", "blocks": [
-                    { "type": "figures", "id": "import", "items": [
-                        { "id": "import-todo", "label": "Left to set by hand after the Novashare import", "format": "text" }
-                    ] },
-                    { "type": "actions", "id": "apply", "actions": ["import"] }
-                ] }
-            ],
-            "records": [
-                { "id": "items", "label": "Article", "plural": "Articles", "titleField": "title", "sections": [
-                    { "id": "shares", "label": "Shares", "fields": [
-                        { "key": "title", "type": "text", "label": "Title" },
-                        { "key": "url", "type": "url", "label": "Address" },
-                        { "key": "summary", "type": "textarea", "label": "Shares by network", "description": "Share clicks counted here, and counts the networks report." }
-                    ] }
-                ] },
-                { "id": "networks", "label": "Network", "plural": "Networks", "titleField": "network", "sections": [
-                    { "id": "shares", "label": "Shares", "fields": [
-                        { "key": "network", "type": "text", "label": "Network" },
-                        { "key": "summary", "type": "textarea", "label": "Most shared articles" }
-                    ] }
-                ] }
-            ]
-        },
+        "pages": [
+            { "id": "buttons", "label": "Buttons", "icon": "share-2", "place": "content", "entry": "resources/admin/buttons.js", "style": "resources/admin/screens.css" },
+            { "id": "report", "label": "Report", "icon": "chart-line", "place": "content", "entry": "resources/admin/report.js", "style": "resources/admin/screens.css", "permission": "report" }
+        ],
         "editorPanels": [
             { "id": "sharing", "label": "Sharing", "description": "How this item looks when shared, and Sharely's options for it.", "icon": "send", "types": ["post", "page"], "actions": [
                 { "id": "preview", "label": "Preview sharing", "job": "panel-preview" },

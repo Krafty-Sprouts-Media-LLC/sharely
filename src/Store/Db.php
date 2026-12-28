@@ -35,6 +35,20 @@ final class Db
     }
 
     /**
+     * The daily clicks from a day on, or all of them.
+     *
+     * @param  string|null  $since  the first day, as Y-m-d
+     *
+     * @since 1.3.0
+     */
+    public static function clicksSince(?string $since): Builder
+    {
+        $clicks = self::table('sharely_clicks');
+
+        return $since === null ? $clicks : $clicks->where('sharely_clicks.day', '>=', $since);
+    }
+
+    /**
      * Runs a statement with bound values.
      *
      * @param  list<mixed>  $bindings

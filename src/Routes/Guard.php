@@ -76,4 +76,31 @@ final readonly class Guard
 
         return $expected !== '' && hash_equals($expected, $token);
     }
+
+    /**
+     * The token the admin's Buttons screen asks for a preview with, so the
+     * address draws for nobody else. It lasts as long as the day's salt.
+     *
+     * @since 1.3.0
+     */
+    public function previewToken(): string
+    {
+        try {
+            return substr(hash_hmac('sha256', 'preview', $this->keys->salt()), 0, 32);
+        } catch (Throwable) {
+            return '';
+        }
+    }
+
+    /**
+     * Whether the token is the one the screen was given.
+     *
+     * @since 1.3.0
+     */
+    public function validPreviewToken(string $token): bool
+    {
+        $expected = $this->previewToken();
+
+        return $expected !== '' && hash_equals($expected, $token);
+    }
 }

@@ -57,4 +57,14 @@ final class State
 
         return $decoded ?? $fallback;
     }
+
+    /**
+     * Forgets the values with these names.
+     *
+     * @since 1.3.0
+     */
+    public function forget(string ...$keys): void
+    {
+        Db::table('sharely_state')->whereIn('key', $keys)->delete();
+    }
 }

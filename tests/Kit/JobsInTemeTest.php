@@ -10,11 +10,12 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\DB;
-use KraftySprouts\Sharely\Admin\Report;
+use KraftySprouts\Sharely\Admin\ImportState;
+use KraftySprouts\Sharely\Admin\ReportScreen;
 use KraftySprouts\Sharely\Import\NovashareImporter;
+use KraftySprouts\Sharely\Routes\Guard;
+use KraftySprouts\Sharely\Routes\SiteKeys;
 use KraftySprouts\Sharely\Store\State;
-use Teme\Contracts\Admin\AreaContext;
-use Teme\Contracts\Admin\TableQuery;
 use Teme\Testing\PluginUnderTest;
 use Teme\Testing\TemeTestCase;
 
@@ -99,16 +100,55 @@ it('reports share clicks by article and network', function (): void {
     $other = $this->publish('Other roses');
     $this->fetch('/sharely/go/facebook/'.$other->id);
 
-    $report = new Report;
-    $context = new AreaContext('someone', 'en', 'UTC', ['report']);
-    $figures = $report->figures('overview', 'totals', $context);
-    $rows = $report->rows('items', new TableQuery(1, 25, '', [], null, 'desc'), $context);
+    // An old click counts in all time, not in the last 30 days.
+    DB::table('sharely_clicks')->insert(['item_id' => $item->id, 'network' => 'x', 'day' => now()->subDays(45)->format('Y-m-d'), 'clicks' => 5]);
 
-    expect($figures['clicks-30']->value)->toBe(2)
-        ->and($figures['top-network']->value)->toBeIn(['X', 'Facebook'])
-        ->and($rows->total)->toBe(2)
-        ->and($rows->rows[0]->cells['clicks']->value)->toBe(1)
-        ->and($report->chart('overview', 'per-day', $context)->series['clicks'])->toHaveCount(30);
+    $report = ReportScreen::props(true);
+
+    expect($report['recent']['clicks'])->toBe(2)
+        ->and($report['all']['clicks'])->toBe(7)
+        ->and($report['days'])->toHaveCount(30)
+        ->and(array_sum(array_column($report['days'], 'clicks')))->toBe(2)
+        ->and($report['days'][29]['clicks'])->toBe(2)
+        ->and($report['all']['networks'][0]['name'])->toBe('X')
+        ->and($report['all']['networks'][0]['clicks'])->toBe(6)
+        ->and($report['all']['networks'][0]['icon'])->toStartWith('<svg')
+        ->and($report['recent']['articles'])->toHaveCount(2)
+        ->and($report['all']['articles'][0]['title'])->toBe('Popular roses')
+        ->and($report['all']['articles'][0]['networks'])->toBe(['x' => 6]);
+});
+
+it('opens the Buttons screen and the report to the right people, and saves through Teme’s own checks', function (): void {
+    sharelyJobs($this)->enable();
+    $item = $this->publish('Roses to preview on');
+    $as = fn (string $role) => $this->actingAs(\App\Models\User::query()->findOrFail($this->person($role)->id));
+
+    $screen = $as('administrator')->getJson('/admin/plugin/sharely/page/buttons/data')->assertOk()->json('data');
+    expect($screen['article'])->toBe($item->url)
+        ->and($screen['values']['look'])->toBe('classic')
+        ->and($screen['networks'][0]['name'])->toBe('X');
+
+    $saved = $as('administrator')->postJson('/admin/plugin/sharely/page/buttons/actions/save', ['look' => 'soft', 'heading' => 'Pass it on', 'facebook_token' => 'made-up']);
+    expect($saved->json('accepted'))->toBeTrue()
+        ->and(app(\Teme\Contracts\Settings\SettingsReader::class)->string('plugin.sharely', 'look'))->toBe('soft')
+        ->and($this->fetch((string) parse_url((string) $item->url, PHP_URL_PATH))->getContent())->toContain('sharely--look-soft')->toContain('Pass it on');
+
+    $as('editor')->getJson('/admin/plugin/sharely/page/buttons/data')->assertForbidden();
+    $as('editor')->getJson('/admin/plugin/sharely/page/report/data')->assertOk();
+    expect($as('editor')->postJson('/admin/plugin/sharely/page/report/actions/count')->json('accepted'))->toBeFalse()
+        ->and(app(\Teme\Contracts\Settings\SettingsReader::class)->bool('plugin.sharely', 'count_clicks'))->toBeFalse();
+});
+
+it('previews unsaved settings on its own address, for the screen alone', function (): void {
+    sharelyJobs($this)->enable();
+    $token = (new Guard(new SiteKeys))->previewToken();
+
+    expect($this->fetch('/sharely/preview?v=%7B%7D')->getStatusCode())->toBe(404);
+
+    $answer = $this->fetch('/sharely/preview?t='.$token.'&v='.rawurlencode((string) json_encode(['look' => 'outline', 'floating' => 'left'])));
+    expect($answer->getStatusCode())->toBe(200)
+        ->and(json_decode((string) $answer->getContent(), true)['inline'])->toContain('sharely--look-outline')
+        ->and(json_decode((string) $answer->getContent(), true)['floating'])->toContain('sharely--at-left');
 });
 
 it('keeps what an import mapped, and saves it when someone applies it', function (): void {
@@ -120,12 +160,17 @@ it('keeps what an import mapped, and saves it when someone applies it', function
         'leftOut' => [],
     ]);
 
-    $run = $plugin->runJob('apply-import');
+    expect(ImportState::now()['state'])->toBe('waiting');
 
-    $todo = (new Report)->figures('import', 'import', new AreaContext('someone', 'en', 'UTC', ['report']))['import-todo']->value;
+    $run = $plugin->runJob('apply-import');
+    $todo = ImportState::now()['todo'];
 
     expect($run->state)->toBe('finished')
         ->and($todo)->toContain('X, Bluesky')
         ->and($todo)->toContain('Bitly')
         ->and(app(\Teme\Contracts\Settings\SettingsReader::class)->string('plugin.sharely', 'heading'))->toBe('Spread the word');
+
+    // Once read, it is gone: an import isn't a permanent part of the screen.
+    ImportState::dismiss();
+    expect(ImportState::now()['state'])->toBe('none');
 });
