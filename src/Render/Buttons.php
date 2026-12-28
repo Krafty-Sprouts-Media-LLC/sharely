@@ -72,7 +72,7 @@ final class Buttons
             .$heading
             .'<div class="sharely__row">'
             .$this->total($shown, $c->countsInline)
-            .$this->sets($item, $onEach, $c->moreAfter)
+            .($c->single ? $this->one($item, $onEach) : $this->sets($item, $onEach, $c->moreAfter))
             .'</div>'
             .'<span class="sharely-vh" role="status" data-sharely-status></span>'
             .'</div>';
@@ -119,6 +119,30 @@ final class Buttons
         $mine = array_intersect_key($counts, array_flip($this->config->allNetworks()));
 
         return array_sum($mine) >= $this->config->minCount ? array_filter($mine) : [];
+    }
+
+    /**
+     * One Share button with every network in its menu. It opens with no
+     * script; on a phone, the script opens the device's own share menu
+     * instead, so that isn't in the list as well.
+     *
+     * @param  array<string, int>  $counts
+     *
+     * @since 1.3.0
+     */
+    private function one(SharedItem $item, array $counts): string
+    {
+        $html = '<details class="sharely__more sharely__one"><summary class="sharely__btn sharely__btn--one" data-sharely-one'
+            .' data-sharely-url="'.Html::e($item->url).'" data-sharely-title="'.Html::e($item->title).'">'.Icons::svg('sheet')
+            .'<span class="sharely__label" aria-hidden="true">'.Html::e(__('Share')).'</span>'
+            .'<span class="sharely-vh">'.Html::e(__('Share this article')).'</span></summary>'
+            .'<ul class="sharely__list" role="list">';
+
+        foreach (array_diff($this->config->allNetworks(), ['sheet']) as $id) {
+            $html .= $this->item($item, $id, $counts[$id] ?? 0);
+        }
+
+        return $html.'</ul></details>';
     }
 
     /**

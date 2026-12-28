@@ -45,9 +45,26 @@
       const ok = action === 'print' || (action === 'copy' && canCopy()) || (action === 'sheet' && canShare());
       if (ok) button.hidden = false;
     });
+    const closeMenus = (except) => document.querySelectorAll('.sharely__more[open]').forEach((menu) => {
+      if (menu !== except) menu.open = false;
+    });
     document.addEventListener('click', (event) => {
-      const button = event.target.closest && event.target.closest('button[data-sharely-action]');
+      const target = event.target.closest ? event.target : null;
+      const button = target && target.closest('button[data-sharely-action]');
       if (button) run(button);
+      // The one Share button: a phone's own share menu, in place of Sharely's.
+      const one = target && target.closest('[data-sharely-one]');
+      if (one && canShare() && matchMedia('(pointer: coarse)').matches) {
+        event.preventDefault();
+        navigator.share({ title: one.dataset.sharelyTitle || document.title, url: one.dataset.sharelyUrl || location.href }).catch(() => {});
+      }
+      closeMenus(target && target.closest('.sharely__more'));
+    });
+    document.addEventListener('keydown', (event) => {
+      const open = event.key === 'Escape' && document.querySelector('.sharely__more[open]');
+      if (!open) return;
+      open.open = false;
+      open.querySelector('summary').focus();
     });
   };
 

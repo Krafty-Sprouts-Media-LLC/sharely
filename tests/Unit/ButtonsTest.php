@@ -191,6 +191,26 @@ it('marks the Pinterest button for the image picker when picking is on', functio
     expect($x->query('//a[@data-sharely-pick]')->length)->toBe(1);
 });
 
+it('draws one Share button that opens every network, with no script', function (): void {
+    $settings = ['show_as' => 'one', 'more_after' => 2, 'networks' => [['network' => 'x'], ['network' => 'facebook'], ['network' => 'sheet'], ['network' => 'copy']]];
+    $x = dom(buttons($settings));
+
+    expect($x->query('//details[contains(@class,"sharely__one")]')->length)->toBe(1)
+        ->and(trim($x->query('//details/summary')->item(0)->textContent))->toContain('Share this article')
+        ->and($x->query('//details/summary[@data-sharely-one][@data-sharely-url="https://example.com/roses/"]')->length)->toBe(1)
+        ->and($x->query('//details/ul//*[contains(@class,"sharely__btn--x") or contains(@class,"sharely__btn--facebook") or contains(@class,"sharely__btn--copy")]')->length)->toBe(3)
+        // The button itself opens the device's share menu where there is one.
+        ->and($x->query('//*[contains(@class,"sharely__btn--sheet")]')->length)->toBe(0)
+        ->and($x->query('//*[contains(@class,"sharely__item--more")]')->length)->toBe(0);
+});
+
+it('keeps the one Share button to articles, and each count in its menu', function (): void {
+    $config = Config::fromSettings(['show_as' => 'one', 'show_counts' => true, 'networks' => [['network' => 'x']]]);
+
+    expect((new Buttons($config))->floating(shared(), []))->not->toContain('sharely__one')
+        ->and((new Buttons($config))->inline(shared(), ['x' => 30]))->toContain('sharely__total')->toContain('sharely__count');
+});
+
 it('draws a floating bar with icons only and no heading', function (): void {
     $html = (new Buttons(Config::fromSettings(['labels' => 'labels'])))->floating(shared(), []);
     $x = dom($html);

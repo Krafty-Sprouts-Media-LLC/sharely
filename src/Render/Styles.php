@@ -149,6 +149,9 @@ final class Styles
 .sharely .sharely__more[open]>.sharely__list .sharely__label{display:block;position:static;padding:0;background:none;color:var(--teme-contrast,#111);font-size:.875rem;translate:none;animation:none}
 .sharely .sharely__more[open]>.sharely__list .sharely__count{margin-inline-start:auto;color:var(--teme-contrast,#111);font-size:.75rem}
 @media (max-width:30rem){.sharely__more[open]>.sharely__list,.sharely__item--late .sharely__more[open]>.sharely__list{position:fixed;inset:auto 1rem 1rem;z-index:1000;width:auto;max-height:70vh;overflow:auto}}
+.sharely__btn--one{list-style:none;padding:0 1.1em 0 .9em!important}.sharely__btn--one::-webkit-details-marker{display:none}
+.sharely .sharely__btn--one>.sharely__label{display:inline!important;position:static;padding:0;background:none;color:inherit;font-size:inherit;font-weight:600;translate:none;animation:none!important}
+.sharely--counted.sharely--icons .sharely__btn--one{flex-direction:row;gap:.5em;min-height:var(--sharely-h)}
 .sharely__total{flex:none;display:grid;gap:.1875rem;margin:0;color:var(--teme-muted,inherit);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-size:.75rem;line-height:1;text-align:center}
 .sharely__total-number{color:var(--teme-contrast,inherit);font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
 .sharely--floating{margin:0}

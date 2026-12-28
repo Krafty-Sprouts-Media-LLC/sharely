@@ -48,7 +48,7 @@ final class Extras
         $networks = $config->allNetworks();
         $scripts = [];
 
-        if (array_intersect($networks, ['copy', 'print', 'sheet']) !== []) {
+        if ($config->single || array_intersect($networks, ['copy', 'print', 'sheet']) !== []) {
             $scripts[] = 'actions';
         }
 

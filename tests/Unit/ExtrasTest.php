@@ -35,6 +35,10 @@ it('loads each script only when a feature on the page needs it', function (): vo
     expect(Extras::scripts($config))->toBe(['actions', 'mastodon', 'highlight', 'pins']);
 });
 
+it('loads the actions script for the one Share button, which opens the device’s own share menu', function (): void {
+    expect(Extras::scripts(Config::fromSettings(['show_as' => 'one', 'networks' => [['network' => 'x']]])))->toBe(['actions']);
+});
+
 it('gives the highlight script a template for each network with the placeholder for the quote', function (): void {
     $config = Config::fromSettings(['highlight' => true, 'highlight_networks' => ['x', 'bluesky', 'copy']]);
     $html = Extras::markers($config, extrasItem());

@@ -31,6 +31,7 @@ final readonly class Config
      * @param  list<string>  $highlightNetworks
      * @param  list<array{network: string, address: string, name?: string, color?: string}>  $follow  name and color for a custom profile only
      * @param  string  $look  classic, soft, joined, outline or quiet
+     * @param  bool  $single  whether articles show one Share button instead of a row
      * @param  string  $customColor  #rrggbb, drawn when the colors are custom
      * @param  string  $countsInline  none, each or total
      * @param  string  $countsFloating  none, each or total
@@ -47,6 +48,7 @@ final readonly class Config
         public array $phoneNetworks,
         public int $phoneWidth,
         public string $look,
+        public bool $single,
         public string $shape,
         public string $size,
         public string $labels,
@@ -105,6 +107,7 @@ final readonly class Config
             phoneNetworks: $phoneNetworks,
             phoneWidth: $r->int('phone_width'),
             look: $site ? 'classic' : $look,
+            single: $r->choice('show_as') === 'one',
             shape: $r->choice('shape'),
             size: $r->choice('size'),
             labels: $r->choice('labels'),
