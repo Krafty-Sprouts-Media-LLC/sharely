@@ -32,6 +32,7 @@ function novashareImportOptions(): array
             2 => ['selected_networks' => [
                 'twitter' => 'https://x.com/gardenbeds',
                 'instagram' => 'https://www.instagram.com/gardenbeds',
+                'goodreads' => 'https://www.goodreads.com/gardenbeds',
             ]],
             '_multiwidget' => 1,
         ],
@@ -59,9 +60,12 @@ it('maps the options but saves nothing, because the run names no person', functi
         ->and($result->unsaved['inline_position'])->toBe('both')
         ->and($result->refusal)->toContain('who started the import')
         ->and($result->kept['networks'][0])->toBe(['network' => 'x'])
-        ->and($result->kept['follow'])->toBe([['network' => 'x', 'address' => 'https://x.com/gardenbeds']])
+        ->and($result->kept['follow'])->toBe([
+            ['network' => 'x', 'address' => 'https://x.com/gardenbeds'],
+            ['network' => 'instagram', 'address' => 'https://www.instagram.com/gardenbeds'],
+        ])
         ->and($result->secrets)->toBe(['bitly_token', 'facebook_token'])
-        ->and(implode(' ', $result->leftOut))->toContain('Instagram');
+        ->and(implode(' ', $result->leftOut))->toContain('Goodreads');
 });
 
 it('copes with options WordPress doesn\'t have or that held a PHP object', function (): void {

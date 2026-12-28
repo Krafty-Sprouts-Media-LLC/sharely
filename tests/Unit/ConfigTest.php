@@ -24,7 +24,46 @@ it('reads the declared defaults when nothing was saved', function (): void {
         ->and($config->minCount)->toBe(10)
         ->and($config->phoneWidth)->toBe(768)
         ->and($config->utm->enabled)->toBeFalse()
-        ->and($config->mastodonServer)->toBe('mastodon.social');
+        ->and($config->mastodonServer)->toBe('mastodon.social')
+        ->and($config->look)->toBe('classic')
+        ->and($config->countsInline)->toBe('each')
+        ->and($config->countsFloating)->toBe('each');
+});
+
+it('draws a site that updates as it was: every choice made before 1.2.0 still means the same', function (): void {
+    $outlined = Config::fromSettings(['colors' => 'plain', 'show_counts' => true, 'show_total' => false, 'align' => 'fill']);
+
+    expect($outlined->look)->toBe('classic')
+        ->and($outlined->colors)->toBe('plain')
+        ->and($outlined->countsInline)->toBe('each')
+        ->and($outlined->showTotal)->toBeFalse()
+        ->and($outlined->align)->toBe('fill');
+});
+
+it('reads “Your site” as the classic look in the site’s accent', function (): void {
+    $config = Config::fromSettings(['look' => 'site', 'colors' => 'brand']);
+
+    expect($config->look)->toBe('classic')
+        ->and($config->colors)->toBe('accent');
+});
+
+it('uses a custom color only when it is one', function (): void {
+    expect(Config::fromSettings(['colors' => 'custom', 'custom_color' => '#7A3E9D'])->customColor)->toBe('#7a3e9d')
+        ->and(Config::fromSettings(['colors' => 'custom', 'custom_color' => 'red;}'])->customColor)->toBe('#1f6b45');
+});
+
+it('reads a custom profile with its own name and color', function (): void {
+    $config = Config::fromSettings(['follow' => [
+        ['network' => 'custom', 'address' => 'https://pixelfed.social/@site', 'name' => ' Pixelfed ', 'color' => '#6D28D9'],
+        ['network' => 'custom', 'address' => 'https://example.org/us', 'name' => '', 'color' => 'nope'],
+        ['network' => 'instagram', 'address' => 'https://www.instagram.com/site', 'name' => 'ignored', 'color' => '#000000'],
+    ]]);
+
+    expect($config->follow)->toBe([
+        ['network' => 'custom', 'address' => 'https://pixelfed.social/@site', 'name' => 'Pixelfed', 'color' => '#6d28d9'],
+        ['network' => 'custom', 'address' => 'https://example.org/us', 'name' => 'example.org', 'color' => '#4b5563'],
+        ['network' => 'instagram', 'address' => 'https://www.instagram.com/site'],
+    ]);
 });
 
 it('reads repeaters stored as JSON text or as lists, keeping their order and dropping unknown or repeated networks', function (): void {

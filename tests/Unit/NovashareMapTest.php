@@ -112,6 +112,30 @@ it('maps counts', function (): void {
     expect(NovashareMap::settings(novashareOption(['refresh_rate' => 'low']))['counts_every'])->toBe('day');
 });
 
+it('keeps the counts of articles and of the floating bar apart', function (): void {
+    $settings = NovashareMap::settings(novashareOption([
+        'inline' => ['total_share_count' => '', 'network_share_counts' => ''],
+        'floating' => ['total_share_count' => '1'],
+    ]));
+
+    expect($settings['show_counts'])->toBeTrue()
+        ->and($settings['counts_inline'])->toBe('none')
+        ->and($settings['counts_floating'])->toBe('total')
+        ->and(NovashareMap::settings(novashareOption())['counts_inline'])->toBe('each')
+        ->and(NovashareMap::settings(novashareOption())['counts_floating'])->toBe('none');
+});
+
+it('brings the button style over as the nearest look', function (string $style, string $look): void {
+    expect(NovashareMap::settings(novashareOption(['inline' => ['style' => $style]]))['look'])->toBe($look);
+})->with([
+    ['', 'classic'],
+    ['inverse', 'quiet'],
+    ['full-inverse', 'quiet'],
+    ['solid-inverse', 'quiet'],
+    ['solid-inverse-border', 'outline'],
+    ['full-inverse-border', 'outline'],
+]);
+
 it('turns counts off and asks no network when Novashare had them off and no Facebook app', function (): void {
     $option = novashareOption();
     unset($option['inline']['total_share_count'], $option['inline']['network_share_counts'],
@@ -207,6 +231,7 @@ it('brings the first follow widget\'s profiles over in order', function (): void
 
     expect(NovashareMap::follow($widget))->toBe([
         ['network' => 'facebook', 'address' => 'https://www.facebook.com/gardenbeds'],
+        ['network' => 'instagram', 'address' => 'https://www.instagram.com/gardenbeds'],
         ['network' => 'x', 'address' => 'https://x.com/gardenbeds'],
         ['network' => 'email', 'address' => 'hello@gardenbeds.example'],
         ['network' => 'rss', 'address' => ''],
@@ -222,7 +247,7 @@ it('says in plain sentences what it could not bring over', function (): void {
         'click_to_tweet' => ['theme' => 'simple', 'accent_color' => '#000000'],
         'pinterest' => ['pin_button_position' => 'center'],
     ]);
-    $widget = [2 => ['selected_networks' => ['instagram' => 'https://www.instagram.com/x']]];
+    $widget = [2 => ['selected_networks' => ['goodreads' => 'https://www.goodreads.com/x']]];
 
     $sentences = NovashareMap::leftOut($option, $widget);
     $all = implode("\n", $sentences);
@@ -234,7 +259,8 @@ it('says in plain sentences what it could not bring over', function (): void {
         ->and($all)->toContain('custom CSS')
         ->and($all)->toContain('Click to Post')
         ->and($all)->toContain('center')
-        ->and($all)->toContain('Instagram')
+        ->and($all)->toContain('Goodreads')
+        ->and($all)->not->toContain('button styles')
         ->and($all)->not->toContain('#336699')
         ->and($all)->not->toContain('made-up');
 });

@@ -50,8 +50,40 @@ it('draws a safe, well-formed svg for every id', function (string $id): void {
         ->and($svg)->not->toContain('style')
         ->and($svg)->not->toContain('<use')
         ->and($svg)->not->toContain(' id=')
-        ->and(strlen($svg))->toBeLessThan(1536);
+        ->and(strlen($svg))->toBeLessThan(2304);
 })->with(iconIds());
+
+it('draws every brand’s real mark, exactly as its source file has it', function (): void {
+    $files = glob(dirname(__DIR__, 2).'/resources/icons/*.svg') ?: [];
+
+    expect($files)->not->toBeEmpty();
+
+    foreach ($files as $file) {
+        preg_match('/ d="([^"]+)"/', (string) file_get_contents($file), $path);
+
+        expect(Icons::svg(basename($file, '.svg')))->toContain('d="'.$path[1].'"');
+    }
+});
+
+it('has a source file for every network that is a brand', function (): void {
+    $drawnByUs = ['email', 'sms', 'print', 'copy', 'sheet', 'custom'];
+
+    foreach (array_diff(array_keys(Networks::all()), $drawnByUs) as $id) {
+        expect(is_file(dirname(__DIR__, 2)."/resources/icons/{$id}.svg"))->toBeTrue("{$id} has no mark");
+    }
+});
+
+it('offers the networks people follow most', function (): void {
+    expect(Networks::following())->toHaveKeys([
+        'instagram', 'youtube', 'tiktok', 'twitch', 'discord', 'github',
+        'medium', 'patreon', 'soundcloud', 'spotify', 'vimeo', 'custom',
+    ]);
+});
+
+it('never offers a follow-only network as a share button', function (): void {
+    expect(Networks::sharing())->not->toHaveKeys(['instagram'])
+        ->and(Networks::clean(['instagram', 'custom', 'x']))->toBe(['x']);
+});
 
 it('draws a different mark for every id', function (): void {
     $marks = array_map(Icons::svg(...), iconIds());

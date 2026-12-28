@@ -65,12 +65,15 @@ final class Buttons
             ? ' aria-labelledby="'.Html::e($id).'"'
             : ' aria-label="'.Html::e(__('Share this article')).'"';
 
-        $shown = $this->shown($counts);
+        $shown = $this->shown($counts, $c->countsInline);
+        $onEach = $c->countsInline === 'each' ? $shown : [];
 
-        return '<div class="'.Html::e($this->classes('inline', $c->labels)).'" data-sharely role="group"'.$named.'>'
+        return '<div class="'.Html::e($this->classes('inline', $c->labels, $onEach !== [])).'" data-sharely role="group"'.$named.'>'
             .$heading
-            .$this->sets($item, $shown, $c->moreAfter)
-            .$this->total($shown)
+            .'<div class="sharely__row">'
+            .$this->total($shown, $c->countsInline)
+            .$this->sets($item, $onEach, $c->moreAfter)
+            .'</div>'
             .'<span class="sharely-vh" role="status" data-sharely-status></span>'
             .'</div>';
     }
@@ -84,26 +87,32 @@ final class Buttons
      */
     public function floating(SharedItem $item, array $counts): string
     {
-        $shown = $this->shown($counts);
+        $c = $this->config;
+        $shown = $this->shown($counts, $c->countsFloating);
+        $onEach = $c->countsFloating === 'each' ? $shown : [];
 
-        return '<div class="'.Html::e($this->classes('floating', 'icons')).'" data-sharely>'
-            .$this->sets($item, $shown, 0)
-            .$this->total($shown)
+        return '<div class="'.Html::e($this->classes('floating', 'icons', $onEach !== []).' sharely--at-'.$c->floating).'" data-sharely>'
+            .'<div class="sharely__row">'
+            .$this->total($shown, $c->countsFloating)
+            .$this->sets($item, $onEach, 0)
+            .'</div>'
             .'<span class="sharely-vh" role="status" data-sharely-status></span>'
             .'</div>';
     }
 
     /**
-     * The counts that show: none below the minimum, or when counts are off.
+     * The counts that show in one place: none below the minimum, when counts
+     * are off, or when that place shows nothing.
      *
      * @since 1.0.0
      *
      * @param  array<string, int>  $counts
+     * @param  string  $place  what that place shows: none, each or total
      * @return array<string, int>
      */
-    private function shown(array $counts): array
+    private function shown(array $counts, string $place): array
     {
-        if (! $this->config->showCounts) {
+        if (! $this->config->showCounts || $place === 'none') {
             return [];
         }
 
@@ -148,7 +157,8 @@ final class Buttons
         }
 
         if ($rest !== []) {
-            $html .= '<li class="sharely__item sharely__item--more"><details class="sharely__more">'
+            // Far enough along the row, the menu opens back toward its start, so it stays on the page.
+            $html .= '<li class="sharely__item sharely__item--more'.(count($first) >= 4 ? ' sharely__item--late' : '').'"><details class="sharely__more">'
                 .'<summary class="sharely__btn sharely__btn--more">'.Icons::svg('more')
                 .'<span class="sharely__label" aria-hidden="true">'.Html::e(__('More')).'</span>'
                 .'<span class="sharely-vh">'.Html::e(__('More ways to share')).'</span></summary>'
@@ -224,10 +234,11 @@ final class Buttons
      * @since 1.0.0
      *
      * @param  array<string, int>  $counts
+     * @param  string  $place  what that place shows: a place with only a total always has it
      */
-    private function total(array $counts): string
+    private function total(array $counts, string $place): string
     {
-        if ($counts === [] || ! $this->config->showTotal) {
+        if ($counts === [] || ($place !== 'total' && ! $this->config->showTotal)) {
             return '';
         }
 
@@ -238,13 +249,15 @@ final class Buttons
     }
 
     /** @since 1.0.0 */
-    private function classes(string $place, string $labels): string
+    private function classes(string $place, string $labels, bool $counted): string
     {
         $c = $this->config;
 
         return implode(' ', [
             'sharely',
             'sharely--'.$place,
+            ...($counted ? ['sharely--counted'] : []),
+            'sharely--look-'.$c->look,
             'sharely--'.$c->shape,
             'sharely--'.$c->size,
             'sharely--'.$labels,

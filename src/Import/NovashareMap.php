@@ -58,7 +58,8 @@ final class NovashareMap
      */
     private const array FOLLOW = [
         'x', 'facebook', 'linkedin', 'bluesky', 'threads', 'mastodon', 'whatsapp', 'telegram',
-        'reddit', 'pinterest', 'flipboard', 'tumblr', 'line', 'vk', 'email', 'rss',
+        'reddit', 'pinterest', 'flipboard', 'tumblr', 'line', 'vk', 'instagram', 'youtube', 'tiktok',
+        'twitch', 'discord', 'github', 'medium', 'patreon', 'soundcloud', 'spotify', 'vimeo', 'email', 'rss',
     ];
 
     /**
@@ -156,6 +157,12 @@ final class NovashareMap
             default => 'square',
         };
         $values['labels'] = self::on($inline, 'labels') ? 'labels' : 'icons';
+        $style = self::text($inline, 'style');
+        $values['look'] = match (true) {
+            str_ends_with($style, 'border') => 'outline',
+            str_contains($style, 'inverse') => 'quiet',
+            default => 'classic',
+        };
         $values['colors'] = 'brand';
         $values['align'] = preg_match('/^[1-6]-col$/', self::text($inline, 'layout')) === 1
             ? 'fill'
@@ -169,6 +176,13 @@ final class NovashareMap
         $each = self::on($inline, 'network_share_counts') || self::on($floating, 'network_share_counts');
         $values['show_counts'] = $total || $each;
         $values['show_total'] = $total;
+        $place = static fn (array $group): string => match (true) {
+            self::on($group, 'network_share_counts') => 'each',
+            self::on($group, 'total_share_count') => 'total',
+            default => 'none',
+        };
+        $values['counts_inline'] = $place($inline);
+        $values['counts_floating'] = $place($floating);
 
         $minimum = $novashare['minimum_share_count'] ?? null;
         if (is_numeric($minimum)) {
@@ -337,8 +351,8 @@ final class NovashareMap
             $sentences[] = __('Novashare’s own button colors weren’t brought over. Sharely draws each network’s colors, your site’s accent, or outlined buttons in your theme’s colors; choose one under How the buttons look.');
         }
 
-        if (self::text($inline, 'style') !== '' || self::text($floating, 'style') !== '' || self::on($inline, 'inverse_hover') || self::on($floating, 'inverse_hover')) {
-            $sentences[] = __('Novashare’s button styles (inverse, bordered and minimal, and inverse on hover) weren’t brought over.');
+        if (self::text($floating, 'style') !== '' || self::on($inline, 'inverse_hover') || self::on($floating, 'inverse_hover')) {
+            $sentences[] = __('Novashare’s separate style for the floating bar, and swapping colors when someone points at a button, weren’t brought over. The floating bar follows the look of the buttons in articles.');
         }
 
         if (self::text($novashare, 'custom_css') !== '') {

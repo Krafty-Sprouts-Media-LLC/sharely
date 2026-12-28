@@ -21,13 +21,43 @@ namespace KraftySprouts\Sharely\Networks;
 final class Contrast
 {
     /**
-     * White or black, whichever reads better on the color.
+     * The color, moved toward another only as far as it takes to reach the
+     * contrast asked for: unchanged when it reads well already.
      *
-     * @since 1.0.0
+     * @param  string  $toward  the color it moves toward, usually black or white
+     * @param  string  $against  what it is read against
+     *
+     * @since 1.2.0
      */
-    public static function on(string $hex): string
+    public static function adjust(string $hex, string $toward, string $against, float $ratio): string
     {
-        return self::ratio('#ffffff', $hex) >= self::ratio('#000000', $hex) ? '#ffffff' : '#000000';
+        for ($share = 0; $share < 100; $share += 2) {
+            $color = self::mix($hex, $toward, $share / 100);
+
+            if (self::ratio($color, $against) >= $ratio) {
+                return $color;
+            }
+        }
+
+        return $toward;
+    }
+
+    /**
+     * Two #rrggbb colors mixed, $share of the second from 0 to 1, as CSS's
+     * color-mix in srgb does.
+     *
+     * @since 1.2.0
+     */
+    public static function mix(string $a, string $b, float $share): string
+    {
+        $out = '#';
+
+        foreach ([1, 3, 5] as $at) {
+            $from = hexdec(substr($a, $at, 2));
+            $out .= str_pad(dechex((int) round($from + (hexdec(substr($b, $at, 2)) - $from) * $share)), 2, '0', STR_PAD_LEFT);
+        }
+
+        return $out;
     }
 
     /**
@@ -43,8 +73,12 @@ final class Contrast
         return (max($la, $lb) + 0.05) / (min($la, $lb) + 0.05);
     }
 
-    /** @since 1.0.0 */
-    private static function luminance(string $hex): float
+    /**
+     * How light a #rrggbb color is, from 0 (black) to 1 (white).
+     *
+     * @since 1.0.0
+     */
+    public static function luminance(string $hex): float
     {
         $hex = ltrim($hex, '#');
         $sum = 0.0;

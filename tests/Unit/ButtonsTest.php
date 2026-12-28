@@ -132,7 +132,40 @@ it('shows counts only from the minimum, with a total', function (): void {
         ->toContain('sharely__total');
 });
 
+it('gives articles and the floating bar their own counts', function (string $inline, string $floating, array $inArticle, array $onBar): void {
+    $config = Config::fromSettings([
+        'networks' => [['network' => 'x'], ['network' => 'facebook']],
+        'show_counts' => true, 'counts_inline' => $inline, 'counts_floating' => $floating,
+    ]);
+    $counts = ['x' => 30, 'facebook' => 1500];
+    $drawn = static fn (string $html): array => [str_contains($html, 'sharely__count"'), str_contains($html, 'sharely__total"')];
+
+    expect($drawn((new Buttons($config))->inline(shared(), $counts)))->toBe($inArticle)
+        ->and($drawn((new Buttons($config))->floating(shared(), $counts)))->toBe($onBar);
+})->with([
+    'none in articles, a total on the bar' => ['none', 'total', [false, false], [false, true]],
+    'on each button in articles, none on the bar' => ['each', 'none', [true, true], [false, false]],
+]);
+
+it('leaves the total out beside counted buttons when it is turned off, but not where only a total was chosen', function (): void {
+    $settings = ['show_counts' => true, 'show_total' => false, 'networks' => [['network' => 'x']]];
+
+    expect(buttons([...$settings, 'counts_inline' => 'each'], ['x' => 30]))->not->toContain('sharely__total')
+        ->and(buttons([...$settings, 'counts_inline' => 'total'], ['x' => 30]))->toContain('sharely__total')->not->toContain('sharely__count"');
+});
+
+it('marks a counted set, so every button in it keeps one size', function (): void {
+    $settings = ['show_counts' => true, 'networks' => [['network' => 'x'], ['network' => 'facebook']]];
+
+    expect(buttons($settings, ['x' => 30]))->toContain('sharely--counted')
+        ->and(buttons($settings, []))->not->toContain('sharely--counted');
+});
+
 it('marks the set with its look, for the stylesheet', function (): void {
+    foreach (['classic', 'soft', 'joined', 'outline', 'quiet'] as $look) {
+        expect(buttons(['look' => $look]))->toContain('sharely--look-'.$look.' ');
+    }
+
     $x = dom(buttons(['shape' => 'pill', 'size' => 'large', 'labels' => 'labels', 'colors' => 'accent', 'align' => 'center']));
     $class = $x->query('//*[@data-sharely]')->item(0)->getAttribute('class');
 

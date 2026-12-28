@@ -59,7 +59,19 @@ final class Networks
             new Network('print', 'Print', '#4b5563', kind: Network::SCRIPT, follow: false),
             new Network('copy', 'Copy link', '#4b5563', kind: Network::SCRIPT, follow: false, highlight: true),
             new Network('sheet', 'Share', '#4b5563', kind: Network::SCRIPT, follow: false),
+            new Network('instagram', 'Instagram', '#e4405f', share: false),
+            new Network('youtube', 'YouTube', '#ff0000', share: false),
+            new Network('tiktok', 'TikTok', '#000000', share: false),
+            new Network('twitch', 'Twitch', '#9146ff', share: false),
+            new Network('discord', 'Discord', '#5865f2', share: false),
+            new Network('github', 'GitHub', '#181717', share: false),
+            new Network('medium', 'Medium', '#000000', share: false),
+            new Network('patreon', 'Patreon', '#000000', share: false),
+            new Network('soundcloud', 'SoundCloud', '#ff5500', share: false),
+            new Network('spotify', 'Spotify', '#1ed760', share: false),
+            new Network('vimeo', 'Vimeo', '#1ab7ea', share: false),
             new Network('rss', 'RSS', '#f26522', share: false),
+            new Network('custom', 'Custom', '#4b5563', share: false),
         ];
 
         $byId = [];

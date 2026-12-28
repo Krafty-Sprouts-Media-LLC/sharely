@@ -103,6 +103,25 @@ it('draws follow buttons that say where they go, with rel="me" for profile check
         ->not->toContain('javascript:');
 });
 
+it('names a custom follow button by the name it was given', function (): void {
+    $html = Follow::html(Config::fromSettings(['follow' => [
+        ['network' => 'custom', 'address' => 'https://pixelfed.social/@site', 'name' => 'Pixel<fed>', 'color' => '#6d28d9'],
+        ['network' => 'youtube', 'address' => 'https://www.youtube.com/@site'],
+    ]]), '');
+
+    expect($html)->toContain('sharely__btn--custom-1')
+        ->toContain('Follow us on Pixel&lt;fed&gt; (opens in a new tab)')
+        ->toContain('Follow us on YouTube (opens in a new tab)');
+});
+
+it('draws follow buttons in the chosen look, always in the networks’ own colors', function (): void {
+    $follow = [['network' => 'youtube', 'address' => 'https://www.youtube.com/@site']];
+
+    expect(Follow::html(Config::fromSettings(['look' => 'soft', 'colors' => 'accent', 'follow' => $follow]), ''))
+        ->toContain('sharely--look-soft')->toContain('sharely--brand')
+        ->and(Follow::html(Config::fromSettings(['look' => 'joined', 'follow' => $follow]), ''))->toContain('sharely--look-classic');
+});
+
 it('draws nothing for follow buttons with no profiles', function (): void {
     expect(Follow::html(Config::fromSettings([]), ''))->toBe('');
 });
