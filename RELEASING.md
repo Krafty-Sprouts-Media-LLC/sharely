@@ -45,7 +45,9 @@ before packaging existed, so the first release is 1.1.0.
    Add `-- --tag=v<version>` to also check the tag against the manifest and the
    changelog.
 4. Run the directory's own checks on what the tag will be (clone
-   `https://github.com/temecms/directory` once and run `composer install` in it):
+   `https://github.com/temecms/directory` once and run `composer install` in it).
+   Run `bash scripts/fetch-manifest-schemas` in the clone first, as the
+   directory does: the manifest formats committed there are older than Teme's.
    ```powershell
    php tools/directory-check.php path\to\directory
    ```
