@@ -68,7 +68,7 @@ it('draws no markers when no script needs them', function (): void {
     expect(Extras::markers(Config::fromSettings([]), extrasItem()))->toBe('');
 });
 
-it('puts the words, the icons and the script tags at the end of the page', function (): void {
+it('puts the words and the icons at the end of the page, and writes no script tag of its own', function (): void {
     $config = Config::fromSettings(['networks' => [['network' => 'copy']], 'highlight' => true]);
     $html = Extras::foot($config);
 
@@ -78,9 +78,16 @@ it('puts the words, the icons and the script tags at the end of the page', funct
         // Teme drops a template from a plugin's markup, and the scripts' icons with it.
         ->not->toContain('<template')
         ->toContain('<svg data-network="x"')
-        ->toContain('<script src="/sharely/assets/actions.js" defer></script>')
-        ->toContain('<script src="/sharely/assets/highlight.js" defer></script>')
-        ->not->toContain('mastodon.js');
+        ->not->toContain('<script');
+});
+
+it('declares each script for the insertion that asks for it', function (): void {
+    $manifest = json_decode((string) file_get_contents(dirname(__DIR__, 2).'/teme-plugin.json'), true);
+    $every = Extras::scripts(Config::fromSettings(['networks' => [['network' => 'copy'], ['network' => 'mastodon'], ['network' => 'pinterest']], 'highlight' => true, 'pin_images' => true]));
+
+    expect(array_column($manifest['contributes']['scripts'], 'file', 'output'))
+        ->toBe(array_combine(array_map(fn (string $script): string => 'insertion:script-'.$script, $every), array_map(fn (string $script): string => "resources/js/{$script}.js", $every)))
+        ->and(Extras::asks('actions'))->toBe('<span hidden data-sharely-script="actions"></span>');
 });
 
 it('gives the pin buttons Pinterest’s own mark', function (): void {

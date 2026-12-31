@@ -105,13 +105,16 @@ One short link per item, of its plain address. When a short link exists,
 every network gets it and no UTM tags are added: a short link already counts
 its own clicks, and one per network would multiply the calls to the service.
 
-## D-10 Scripts from Sharely's own route, not approved inline scripts
+## D-10 Scripts declared to Teme, not approved inline scripts
 
-The original plan suggested hashes allowed through core's approved scripts. Public
-pages' policy has `script-src 'self'` (checked in a kit test), so Sharely
-serves its four scripts from `/sharely/assets/` and adds a `<script src>`
-only on pages that use each. No person has to approve anything, the
-scripts can be cached, and an update to a script needs no new approval.
+The original plan suggested hashes allowed through core's approved scripts.
+Until 1.4.0 Sharely served its four scripts from `/sharely/assets/` and added
+a `<script src>` to the pages that use each. Developer kit 2 takes such a tag
+out, so they are declared under `contributes.scripts`, one for each insertion
+named `sharely.script-…`: a page that needs a script draws that insertion, a
+hidden mark, and Teme links the file. The scripts can be cached, and an update
+to one needs no new approval. The page that asks for a Mastodon server is
+Sharely's own, and still links its script from `/sharely/assets/`.
 
 ## D-11 Counts are asked of four networks, all off by default
 

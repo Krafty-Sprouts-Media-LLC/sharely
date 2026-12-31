@@ -3,8 +3,8 @@
 /**
  * What Sharely's scripts read from a page: the hidden markers inside the
  * article (highlight and pins), and at the end of the page the stylesheet,
- * the translated words, the icon template and the script tags, each script
- * only when a feature on the page needs it.
+ * the translated words, the icons and what asks Teme for each script, only
+ * when a feature on the page needs it.
  *
  * @package KraftySprouts\Sharely
  * @since 1.0.0
@@ -23,14 +23,14 @@ use KraftySprouts\Sharely\Sharing\SharedItem;
 /**
  * What Sharely's scripts read from a page: the hidden markers inside the
  * article (highlight and pins), and at the end of the page the stylesheet,
- * the translated words, the icon template and the script tags, each script
- * only when a feature on the page needs it.
+ * the translated words, the icons and what asks Teme for each script, only
+ * when a feature on the page needs it.
  *
  * @since 1.0.0
  */
 final class Extras
 {
-    /** Where the scripts are served. @since 1.0.0 */
+    /** Where the stylesheets are served, and the script of the page that asks for a Mastodon server. @since 1.0.0 */
     public const string ASSETS = '/sharely/assets/';
 
     /** What the highlight script replaces with the quoted words. @since 1.0.0 */
@@ -118,8 +118,8 @@ final class Extras
     }
 
     /**
-     * The end of the page: the stylesheet, and for the scripts the words,
-     * the icons and the script tags.
+     * The end of the page: the stylesheet, and for the scripts the words and
+     * the icons. Teme links the scripts themselves: see asks().
      *
      * @since 1.0.0
      */
@@ -161,13 +161,19 @@ final class Extras
             $html .= preg_replace('/^<svg /', '<svg data-network="'.Html::e($id).'" ', Icons::svg($id));
         }
 
-        $html .= '</span>';
+        return $html.'</span>';
+    }
 
-        foreach ($scripts as $script) {
-            $html .= '<script src="'.self::ASSETS.$script.'.js" defer></script>';
-        }
-
-        return $html;
+    /**
+     * What a page draws to get one of the scripts: Teme links the script that
+     * `contributes.scripts` declares for an insertion where that insertion is
+     * drawn, and one that is empty isn't.
+     *
+     * @since 1.4.0
+     */
+    public static function asks(string $script): string
+    {
+        return '<span hidden data-sharely-script="'.Html::e($script).'"></span>';
     }
 
     /**

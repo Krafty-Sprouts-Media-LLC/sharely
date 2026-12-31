@@ -3,7 +3,7 @@
 Share buttons for TemeCMS that fit your theme, work without JavaScript, and
 count shares without watching your readers.
 
-By Krafty Sprouts Media, LLC · version 1.3.2 · needs Teme 4.2 or later ·
+By Krafty Sprouts Media, LLC · version 1.4.0 · needs Teme 4.2 or later ·
 GPL-2.0-or-later · [Sharely in Teme's directory](https://temecms.com/plugins/sharely/)
 
 ## What it does
@@ -80,8 +80,9 @@ Sharely needs Teme 4.2 or later. Open **Plugins › Add plugin**, then either:
 Then enable Sharely under **Plugins** and agree to what it asks for. Sharely
 asks to read content, place buttons in articles and on pages, run background
 jobs, reach the networks you turn on, answer a few addresses of its own, read a
-WordPress import, and run its own screens in the admin. Updating from 1.2.0 or
-earlier asks you to agree again, because the screens are new. Making your own
+WordPress import, run its own screens in the admin, and run its small scripts
+in your readers' browsers. Updating from 1.3.2 or earlier asks you to agree
+again, because Teme now asks about the scripts too. Making your own
 zip from this repository takes one command: see [RELEASING.md](RELEASING.md).
 
 ## Settings

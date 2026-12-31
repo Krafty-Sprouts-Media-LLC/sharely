@@ -15,7 +15,7 @@ handbook or sockets fell short; `DECISIONS.md` says why things are as they are.
 
 `teme-plugin.json` is the source of truth. Capabilities: `content.read`,
 `content.insert`, `pages.insert`, `jobs`, `http`, `routes.public`,
-`import.wordpress`. Hooks: `ContentPublished`, `ContentUnpublished`,
+`import.wordpress`, `admin.code`, `site.scripts`. Hooks: `ContentPublished`, `ContentUnpublished`,
 `ContentTrashed`, `ContentDeleted`, `SettingsChanged`. Tables, all `sharely_`:
 `items`, `addresses`, `clicks`, `counts`, `state`.
 
@@ -26,7 +26,7 @@ composer install
 vendor\bin\pest                      # unit tests, no database, no network
 ```
 
-The kit tests run inside a Teme checkout of 1.3.1 or later (the manifest needs
+The kit tests run inside a Teme checkout of 4.2.0 or later (the manifest needs
 it), on PostgreSQL, in a database of their own. A checkout whose `.env` pins an
 older `TEME_VERSION` will refuse the plugin; unset it for the run:
 
@@ -36,7 +36,7 @@ $env:DB_DATABASE='sharely_test'
 php artisan test path\to\sharely\tests\Kit
 ```
 
-They were last run on Teme 1.3.2. To build the zip, see `RELEASING.md`.
+They were last run on Teme 4.12.3 and on 5.0.0 before its release. To build the zip, see `RELEASING.md`.
 
 Write the failing test first, watch it fail for the right reason, then write
 the code. Tests never reach the network: unit tests use the fakes in
@@ -62,7 +62,8 @@ the code. Tests never reach the network: unit tests use the fakes in
 - No JavaScript where none is needed: every share button is a plain link.
   Scripts (in `resources/js/`) are only for highlight-to-share, the Mastodon
   server picker, copy/print/share-sheet and pin buttons, each loaded only on
-  pages that use it, served from Sharely's own `/sharely/assets/` route.
+  pages that use it. Teme serves them, as `contributes.scripts` declares
+  (DECISIONS D-10).
 - Accessibility: every control has a name ("Share on Bluesky (opens in a new
   tab)"), visible focus, works by keyboard, respects reduced motion.
 - `declare(strict_types=1);` in every PHP file; a file header docblock (one
