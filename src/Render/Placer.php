@@ -132,6 +132,10 @@ final class Placer
             $out[] = new PageInsertion('sharely.foot', PagePosition::bodyEnd(), $item !== null ? Extras::foot($c) : '<style>'.Styles::css($c).'</style>');
         }
 
+        foreach ($item !== null ? Extras::scripts($c) : [] as $script) {
+            $out[] = new PageInsertion('sharely.script-'.$script, PagePosition::bodyEnd(), Extras::asks($script));
+        }
+
         return $out;
     }
 

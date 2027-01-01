@@ -47,14 +47,16 @@ it('records an article when it is published, and draws share buttons above it', 
         ->and($html)->not->toContain('/sharely/go/')
         ->and($html)->toContain('Share on X (opens in a new tab)')
         ->and($html)->toContain('data-sharely-action="copy"')
-        ->and($html)->toContain('<script src="/sharely/assets/actions.js"')
+        ->and($html)->toMatch('#<script type="module" defer src="[^"]*/sharely/resources/js/actions\.js\?v=#')
+        ->and($html)->not->toContain('resources/js/highlight.js')
         ->and($html)->toMatch('/<span hidden(="")? data-sharely-icons(="")?><svg data-network="/');
 
     $plugin = sharely($this);
     $plugin->changeSettings(['highlight' => true]);
     expect($this->fetch(parse_url((string) $item->url, PHP_URL_PATH))->getContent())
         ->toContain('href="/sharely/assets/highlight.css"')
-        ->toContain('data-sharely-highlight');
+        ->toContain('data-sharely-highlight')
+        ->toContain('/sharely/resources/js/highlight.js?v=');
 
     $policy = (string) ($page->headers->get('content-security-policy') ?? $page->headers->get('content-security-policy-report-only'));
     fwrite(STDERR, "\nCSP: ".$policy."\n");

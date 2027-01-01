@@ -2,6 +2,15 @@
 
 All notable changes to Sharely. Versions follow semantic versioning.
 
+## 1.4.0 (2027-01-01)
+
+### Changed
+
+- Ready for Teme 5, and still at home on Teme 4.2 and later.
+- Teme now serves Sharely's small scripts, as it does for other plugins, so the
+  update asks you to let Sharely run its own code in your readers' browsers.
+  The scripts are the same, and each still loads only on pages that use it.
+
 ## 1.3.2 (2026-12-28)
 
 ### Changed

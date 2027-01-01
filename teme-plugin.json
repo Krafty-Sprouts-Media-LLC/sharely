@@ -4,10 +4,10 @@
     "code": "sharely",
     "label": "Sharely",
     "description": "Share buttons in your articles and a floating share bar, follow buttons, highlight-to-share, Pinterest pins and a share report. Counts share clicks on your own site without cookies or addresses. Only if you turn them on, asks Facebook, Pinterest, Reddit or Hacker News for an article's share count, and Bitly for short links.",
-    "version": "1.3.2",
+    "version": "1.4.0",
     "homepage": "https://temecms.com/plugins/sharely/",
     "requires": {
-        "teme": "^1.37"
+        "teme": "^1.37 || ^2.0"
     },
     "plugin": "KraftySprouts\\Sharely\\Sharely",
     "author": "Krafty Sprouts Media, LLC",
@@ -19,7 +19,7 @@
         { "path": "art/looks.png", "caption": "Six looks to start from, on light and dark pages, with counts, names and five alignments." }
     ],
     "adminApi": 1,
-    "capabilities": ["content.read", "content.insert", "pages.insert", "jobs", "http", "routes.public", "import.wordpress", "admin.code"],
+    "capabilities": ["content.read", "content.insert", "pages.insert", "jobs", "http", "routes.public", "import.wordpress", "admin.code", "site.scripts"],
     "hosts": ["graph.facebook.com", "widgets.pinterest.com", "www.reddit.com", "hn.algolia.com", "api-ssl.bitly.com"],
     "hooks": ["ContentPublished", "ContentUnpublished", "ContentTrashed", "ContentDeleted", "SettingsChanged"],
     "jobs": [
@@ -50,6 +50,12 @@
     },
     "contributes": {
         "fixedLabel": "Share",
+        "scripts": [
+            { "output": "insertion:script-actions", "file": "resources/js/actions.js" },
+            { "output": "insertion:script-mastodon", "file": "resources/js/mastodon.js" },
+            { "output": "insertion:script-highlight", "file": "resources/js/highlight.js" },
+            { "output": "insertion:script-pins", "file": "resources/js/pins.js" }
+        ],
         "settingsSections": [
             { "id": "placement", "label": "Where the buttons show" },
             { "id": "networks", "label": "Networks", "description": "Each network on or off, in the order you put them." },
